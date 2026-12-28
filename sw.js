@@ -47,6 +47,10 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   e.respondWith((async () => {
+    if (r.mode === 'navigate') { // sayfalar önce ağdan gelsin ki güncellemeler hemen görünsün; ağ yoksa ya da 4 sn'de gelmezse önbellekten
+      const y = await Promise.race([fetch(r).catch(() => null), new Promise(b => setTimeout(b, 4000, null))]);
+      if (y && y.ok) return y;
+    }
     const kayit = await caches.match(r.url, { ignoreSearch: true });
     const aralik = r.headers.get('range');
     if (kayit) return aralik ? parca(kayit, aralik) : kayit;
