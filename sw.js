@@ -1,6 +1,6 @@
 // Çevrimdışı önbellek. Dosyaları değiştirince sürüm numarasını artırın.
-const SURUM = 'kayip-siir-web-v2';
-const TEMEL = ['./', './index.html', './manifest.json', './assets/hero_2d.jpg', './assets/umit_ogretmen.jpg',
+const SURUM = 'kayip-siir-web-v3';
+const TEMEL = ['./', './index.html', './hikaye/', './sonsuz/', './assets/mod-hikaye.jpg', './assets/mod-sonsuz.jpg', './assets/giris-kapak.jpg', './manifest.json', './assets/hero_2d.jpg', './assets/umit_ogretmen.jpg',
   './assets/defne.webp', './assets/kerem.webp', './assets/cin-sevimli.webp', './assets/parsomen.webp',
   ...['grenze', 'alegreya', 'alegreya-i', 'asans'].flatMap(f => [`./assets/yazi/${f}-latin.woff2`, `./assets/yazi/${f}-latin-ext.woff2`]),
   './assets/icon-192.png', './assets/icon-512.png'];
@@ -10,6 +10,17 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(SURUM);
     await c.addAll(TEMEL);
+  })());
+});
+
+// Hikâye Modu açılınca videoları ve soru seslerini de sakla (yaklaşık 28 MB; Sonsuz Mod oynayan indirmesin).
+const HIKAYE = [...['giris', 'kaybettin', 'kazandin'].map(v => `./assets/${v}.mp4`),
+  ...Array.from({ length: 17 }, (_, i) => `./assets/ses/soru-${String(i + 1).padStart(2, '0')}.mp3`)];
+self.addEventListener('message', e => {
+  if (e.data !== 'hikaye') return;
+  e.waitUntil((async () => {
+    const c = await caches.open(SURUM);
+    await Promise.allSettled(HIKAYE.map(async v => (await c.match(v)) || c.add(v)));
   })());
 });
 
