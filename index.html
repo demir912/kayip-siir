@@ -96,7 +96,7 @@ button{cursor:pointer;touch-action:manipulation}
 #soruPanel{flex:1;min-height:0;display:grid;grid-template-columns:20% minmax(0,1fr) 11.5rem;gap:.6rem 1rem;align-items:stretch}
 .figur{position:relative;min-height:0;min-width:0;z-index:1}
 .figur img{position:absolute;bottom:-1.2rem;left:50%;transform:translateX(-52%);height:calc(100% + 1.6rem);max-width:none;filter:drop-shadow(0 .3rem .8rem #000c)}
-.figur.cin img{height:calc(100% + 2.4rem);left:47%;filter:drop-shadow(0 0 1.1rem #9a4dff);animation:suzul 3.2s infinite alternate ease-in-out}
+.figur.cin img{height:calc(100% + .6rem);bottom:.4rem;left:50%;filter:drop-shadow(0 0 .9rem #c79bff99);animation:suzul 3.2s infinite alternate ease-in-out}
 @keyframes suzul{to{margin-bottom:.9rem}}
 .figur .emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:8rem}
 .figur.gel img{animation:gel .45s cubic-bezier(.2,1.3,.4,1)}
@@ -109,7 +109,7 @@ button{cursor:pointer;touch-action:manipulation}
 #yer i.var{background:#2fe0c4;border-color:#d5fff7;box-shadow:0 0 .6rem #2fe0c4}#yer i.su{background:#ffc93f;border-color:#fff3c4;box-shadow:0 0 .7rem #ffc93f}
 #metin{min-height:0;padding:.25rem 0;overflow:auto;text-align:center;scrollbar-width:thin}
 #hikaye{font:italic 500 calc(1.62rem*var(--o,1))/1.22 Alegreya,Georgia,serif;color:#6b4015;margin-bottom:.55rem}
-#soru{font:800 calc(2.25rem*var(--o,1))/1.16 Alegreya,Georgia,serif;text-wrap:balance}
+#soru{white-space:pre-line;font:800 calc(2.25rem*var(--o,1))/1.16 Alegreya,Georgia,serif;text-wrap:balance}
 #bilgi{margin:.7rem auto 0;padding:.6rem 1.2rem .65rem;border-radius:.5rem;font-size:calc(1.55rem*var(--o,1));line-height:1.18;color:#fff;border:.16rem solid var(--koyu);animation:belir .3s;text-wrap:balance}
 @keyframes belir{from{transform:scale(.85);opacity:0}}
 #bilgi.yanlis{background:linear-gradient(180deg,#b3202f,#7c0f1d)}
@@ -187,7 +187,7 @@ button{cursor:pointer;touch-action:manipulation}
  #soruPanel{grid-template-columns:1fr auto;grid-template-rows:14.5rem minmax(0,1fr)}#parsomen{grid-column:1/-1;grid-row:2;padding:2.4rem 2.6rem 1.2rem}#sag{gap:.5rem}#sayac{width:9.5rem;height:9.5rem}
  #skorlar{position:static;margin-top:1.6rem;width:100%;max-width:34rem}
  .figur{max-width:22rem}#kartlar{grid-template-columns:1fr;flex-basis:33%;gap:1rem}
- #gecis{padding:2rem 6% 6%;justify-content:flex-end}#gecis>#gecisPortre{left:10%;width:80%;height:50%;bottom:44%}#gecis::after{background:linear-gradient(0deg,#05020e 25%,#05020e00 60%)}
+ #gecis .figur.cin img{width:96%;height:auto;bottom:2%}#gecis{padding:2rem 6% 6%;justify-content:flex-end}#gecis>#gecisPortre{left:10%;width:80%;height:50%;bottom:44%}#gecis::after{background:linear-gradient(0deg,#05020e 25%,#05020e00 60%)}
  #kazandi{justify-content:flex-end;align-items:center}#kazandi::before{inset:0 0 40%;background:linear-gradient(180deg,#0d0a1c00 70%,#0d0a1c),url(assets/umit_ogretmen.jpg) 51% 30%/cover}#kazandi .sonuc{width:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -273,30 +273,76 @@ const BOLUMLER = [
  {ad:'Büyük Final Kalesi', metin:'FINAL BOSS! Beş zor soru, dört söz sanatı bir arada. Son kilidi açan kurtulur.', yuz:'cin'}
 ];
 const RENK = ['Kırmızı','Mavi','Yeşil','Sarı'], HARF = ['A','B','C','D'];
-const q=(level,avatar,story,question,options,correctIndex,explanation,hint)=>({level,avatar,story,question,hint,options,correctIndex,explanation});
-const VARSAYILAN = [
-q(1,'cin',`Gölge Cin, İnci ve Kerem'i taş köprünün başına bıraktı: "Bu köprüden yalnızca benzetme gücünü bilenler geçebilir!"`,`Köprüden geçmek için benzetme (teşbih) içeren kartı kaldırın:`,[`Rüzgâr camlara vurup öfkeyle ağladı.`,`Aslan gibi cesur çocuklar köprüye yürüdü.`,`Güneş bize bakıp "Günaydın!" dedi.`,`Bu çanta o kadar ağır ki dünyayı içine koymuşsunuz.`],1,`Çocuklar cesurluk yönüyle aslana benzetilmiştir.`,`Bir varlığın, ortak bir özelliği yüzünden başka bir varlığa benzetildiği cümleyi arayın.`),
-q(1,'kerem',`Kerem el fenerini köprünün ortasındaki eski taş tabelaya tuttu.`,`Hangi cümlede benzetme sanatı vardır?`,[`Kar taneleri pamuk gibi sessizce toprağa kondu.`,`Yağmur damlaları sevinçten dans ederek düştü.`,`O kadar çok ağladım ki gözlerimden seller aktı.`,`Kerem kütüphanedeki kitapları sıraya dizdi.`],0,`Kar taneleri yumuşaklık yönüyle pamuğa benzetilmiştir.`,`"Gibi" ve "kadar" sözcükleri çoğu zaman benzetmenin habercisidir.`),
-q(1,'defne',`Köprünün son taşı parladı! Bu soruyu bilirseniz Fısıldayan Orman'ın kapısı açılacak.`,`"Yanakları elma gibi kıpkırmızı olmuştu." cümlesiyle aynı sanatı taşıyan cümle hangisidir?`,[`Yaşlı çınar ağacı derin bir iç çekti.`,`Minik kuş "Beni unutmayın!" diye öttü.`,`Dişleri inci gibi bembeyaz parlıyordu.`,`Çocuğun sesi bütün şehri titretti.`],2,`Dişler parlaklık ve beyazlık yönüyle inciye benzetilmiştir.`,`Önce verilen cümledeki sanatı bulun: Yanaklar neye benzetilmiş? Aynısını arayın.`),
-q(2,'cin',`Gölge Cin yukarıdan seslendi: "Doğaya insan özelliği katan patikayı bulamazsanız burada kalırsınız!"`,`Hangi renkli patika kişileştirme (teşhis) içerir?`,[`Buz gibi su içince boğazım üşüdü.`,`Minik kedi "Sütümü ver!" diye miyavladı.`,`Yorgun güneş dağların ardından hüzünle el salladı.`,`Çantamı açınca içinden bir dünya kitap çıktı.`],2,`Yorgunluk, hüzün ve el sallama insana ait özelliklerdir.`,`Konuşmayan ama insan gibi hisseden veya davranan bir varlık arayın.`),
-q(2,'defne',`İnci bir tuzak fark etti: Bu kez konuşan değil, yalnızca insan gibi davranan bir varlık arıyoruz!`,`Konuşma içermeyen, yalnızca kişileştirme olan cümle hangisidir?`,[`İnci sabah sıcak çorbasını içti.`,`Kelebek, "Beni sakın yakalama!" dedi.`,`Deniz ayna gibi dümdüz ve parlaktı.`,`Kır çiçekleri baharın gelişine neşeyle gülümsüyordu.`],3,`Çiçeklere gülümseme özelliği verilmiş, konuşturulmamıştır.`,`Tırnak içinde söz varsa o konuşturmadır; onu eleyin.`),
-q(2,'kerem',`Ormanın çıkış kapısındasınız! Doğru kartı kaldırıp Konuşan Vadiler'e geçin.`,`Hangisinde doğadaki bir varlığa insan özelliği verilmiştir?`,[`Yalnız kalan sokak lambası sessizce ağlıyordu.`,`Korkudan kalbim kuş gibi çarpıyordu.`,`Bir of çeksem karşıki dağlar yıkılır.`,`Öğrenciler bahçede sıraya girip bekledi.`],0,`Sokak lambasına ağlama ve yalnızlık özelliği verilmiştir.`,`Hangi cümlede insan olmayan bir varlık, insana özgü bir duygu yaşıyor?`),
-q(3,'defne',`Kerem uyardı: "Dikkat İnci, Gölge Cin kişileştirme ile konuşturmayı karıştırmamızı istiyor!"`,`Hangi cümlede konuşturma (intak) sanatı vardır?`,[`Yaşlı çınar ağacı derin bir iç çekti.`,`Elma seslendi: "Beni erken koparma!"`,`Gökyüzü mavi bir çarşaf gibiydi.`,`Öyle sıcak ki taşlar bile eriyecek.`],1,`Elma doğrudan konuşturulmuştur.`,`Konuşturmada insan dışındaki varlık gerçekten söz söyler.`),
-q(3,'cin',`Vadideki bilge bekçi ikinci bilmeceyi sordu. Gerçekten konuşan canlıyı bulabilir misiniz?`,`Hangisi gerçek bir konuşturma örneğidir?`,[`Ağaçlar rüzgârla birbirine dert yanıyordu.`,`Kerem bir anda fenerini kapatıp sustu.`,`Karınca, "Kışlık hazırlığını yazdan yap," dedi.`,`Gök gürleyince sanki yer yerinden oynadı.`],2,`Karıncanın söylediği söz doğrudan aktarılmıştır.`,`Söylenen sözün kendisini cümlede görebiliyor musunuz?`),
-q(3,'defne',`Vadi kapısı açılmak üzere! Son konuşturma şifresini sınıfça seçin.`,`Vadi kapısını açacak konuşturma cümlesini seçin:`,[`Defterim bana "Beni düzenli kullan," diye fısıldadı.`,`Kalem kutusu masanın köşesinde uyukluyordu.`,`Çocuk ceylan gibi hızla koşup uzaklaştı.`,`Bin yıl uyusam yine de uykum açılmaz.`],0,`İnsan dışı bir varlık olan defter konuşturulmuştur.`,`Uyuklamak bir davranıştır, söz söylemek değildir. Söz söyleyen eşyayı bulun.`),
-q(4,'kerem',`Kocaman bir dev bekçi yolu kapattı! İnci bağırdı: "Onu durdurmak için abartma gücünü kullanmalıyız!"`,`Hangi cümlede abartma (mübalağa) vardır?`,[`Gözyaşları koskoca bir denize dönüştü.`,`Yanakları elma gibi kıpkırmızı olmuştu.`,`Okul zili "Hadi teneffüse!" diye bağırdı.`,`İnci çantasını alıp durağa yürüdü.`],0,`Gözyaşının koskoca bir denize dönüşmesi aşırı büyütmedir.`,`Gerçekte olamayacak kadar büyütülmüş bir durum arayın.`),
-q(4,'cin',`Gölge Cin zirvede dev bir kar fırtınası çıkardı! Fırtınayı dağıtacak parolayı seçin.`,`Fırtınayı durduracak abartma cümlesi hangisidir?`,[`Bulutlar neşeyle gökyüzünde koşuşturdu.`,`Öğrenciler derste dikkatle not tuttu.`,`Saçları altın gibi parlıyordu.`,`Bir ah çeksem karşıki dağlar yıkılır.`],3,`Bir iç çekişle dağların yıkılması abartmadır.`,`Küçücük bir hareketin inanılmaz büyük bir sonucu olduğu cümleyi bulun.`),
-q(4,'kerem',`Devler Dağı'nın son adımı! Bu soruyu geçerseniz Büyük Final Kalesi'ne ulaşacaksınız!`,`Hangisinde bir durum olduğundan çok büyük gösterilmiştir?`,[`Rüzgâr bize şarkılar mırıldandı.`,`Karnım öyle acıktı ki bütün fırını yerim!`,`Kedi, "Bana süt getir!" dedi.`,`Kutu içi boş olduğu için hafifti.`],1,`Bütün fırını yemek abartılı bir anlatımdır.`,`"Bunu gerçekten yapabilir mi?" diye sorun. Cevap hayırsa abartma olabilir.`),
-q(5,'cin',`Gölge Cin tahtından kükredi: "Aynı cümlede birden fazla sanatı görebilecek misiniz?"`,`"Dağ kadar büyük çantam bana 'Artık beni taşıma!' diye ofladı." cümlesinde hangi söz sanatları bir arada vardır?`,[`Benzetme ve Kişileştirme (konuşma yok)`,`Sadece Benzetme ve Abartma`,`Benzetme, Abartma ve Konuşturma`,`Sadece Abartma`],2,`"Dağ kadar büyük" (benzetme + abartma), "Artık beni taşıma!" (konuşturma).`,`Cümleyi iki parçaya ayırın: "Dağ kadar büyük" ve tırnak içindeki söz.`),
-q(5,'cin',`Gölge Cin ince bir tuzak kurdu. Konuşturma ile kişileştirmeyi ayırın!`,`Hangi cümlede konuşturma OLMADAN yalnızca kişileştirme yapılmıştır?`,[`Yorulmuş deniz, kıyıya sessizce yaslanıp iç geçirdi.`,`Papatya, "Güneşin doğuşunu özledim," diye fısıldadı.`,`Rüzgâr "Yeter artık!" diyerek kapıyı çarptı.`,`Aslan gibi kükreyen çocuk tüm sınıfı güldürdü.`],0,`Deniz yorulmuş ve iç geçirmiş ancak konuşturulmamıştır.`,`Önce tırnak içinde söz geçen kartları eleyin.`),
-q(5,'defne',`Kalenin üçüncü mührü alev alev yanıyor. İnci ve Kerem dikkatle cümleyi okuyor!`,`"Gözlerindeki ateş dünyayı yakacak kadar güçlüydü." cümlesinde hangi iki sanat öne çıkar?`,[`Konuşturma ve Kişileştirme`,`Benzetme ve Abartma`,`Sadece Kişileştirme`,`Sadece Konuşturma`],1,`"Dünyayı yakacak" abartma; "kadar" ile karşılaştırmalı benzetme kurulmuştur.`,`Bu cümlede konuşan biri var mı? Bir bakış dünyayı gerçekten yakabilir mi?`),
-q(5,'cin',`Gölge Cin şaşkın, sadece iki kilit kaldı! Farklı olan sanatı yakalayın.`,`Hangi cümlede diğer üçünden FARKLI bir söz sanatı kullanılmıştır?`,[`Pamuk gibi yumuşak bulutlar geçti.`,`Güneş altın bir tepsi gibi parlıyordu.`,`Çocuk tilki kadar kurnaz davrandı.`,`Ağaçlar rüzgârla küs olup yapraklarını döktü.`],3,`A, B ve C benzetmedir; D seçeneği ise kişileştirmedir.`,`"Gibi" ve "kadar" ile kurulan cümleleri işaretleyin. Geriye hangisi kalıyor?`),
-q(5,'defne',`İnci ve Kerem el ele verdi. Bu soruyu bilirseniz Ümit Öğretmen'in yanına, kütüphaneye dönecekler!`,`"Dev gibi dalgalar gökyüzüne ulaştı ve gemiye 'Hoş geldin!' diye seslendi." cümlesinde aşağıdakilerden hangisi YOKTUR?`,[`Benzetme (Teşbih)`,`Abartma (Mübalağa)`,`Konuşturma (İntak)`,`Söz sanatı içermeyen düz anlatım`],3,`Cümlede benzetme, abartma ve konuşturma bir aradadır; düz anlatım yoktur.`,`"Dev gibi", "gökyüzüne ulaştı" ve "Hoş geldin!" sözlerinin her birinde hangi sanat var?`)
+// Hikâye bölümdeki sıraya bağlıdır; soru, o bölümün havuzundan rastgele gelir. Bölümde sorulan soru sayısı = hikâye sayısı.
+const HIKAYE = {
+ 1:[['cin',`Gölge Cin, İnci ve Kerem'i taş köprünün başına bıraktı: "Bu köprüden yalnızca benzetme gücünü bilenler geçebilir!"`],
+    ['kerem',`Kerem el fenerini köprünün ortasındaki eski taş tabelaya tuttu.`],
+    ['defne',`Köprünün son taşı parladı! Bu soruyu bilirseniz Fısıldayan Orman'ın kapısı açılacak.`]],
+ 2:[['cin',`Gölge Cin yukarıdan seslendi: "Doğaya insan özelliği katan sanatı bilmeden bu ormandan çıkamazsınız!"`],
+    ['defne',`İnci bir tuzak fark etti: Bu kez konuşan değil, yalnızca insan gibi davranan bir varlık arıyoruz!`],
+    ['kerem',`Ormanın çıkış kapısındasınız! Doğru kartı seçip Konuşan Vadiler'e geçin.`]],
+ 3:[['defne',`Kerem uyardı: "Dikkat İnci, Gölge Cin kişileştirme ile konuşturmayı karıştırmamızı istiyor!"`],
+    ['cin',`Vadideki bilge bekçi ikinci bilmeceyi sordu. Gerçekten konuşan canlıyı bulabilir misiniz?`],
+    ['defne',`Vadi kapısı açılmak üzere! Son konuşturma şifresini bulun.`]],
+ 4:[['kerem',`Kocaman bir dev bekçi yolu kapattı! İnci bağırdı: "Onu durdurmak için abartma gücünü kullanmalıyız!"`],
+    ['cin',`Gölge Cin zirvede dev bir kar fırtınası çıkardı! Fırtınayı dağıtacak parolayı seçin.`],
+    ['kerem',`Devler Dağı'nın son adımı! Bu soruyu geçerseniz Büyük Final Kalesi'ne ulaşacaksınız!`]],
+ 5:[['cin',`Gölge Cin tahtından seslendi: "Bakalım bütün söz sanatlarını birbirinden ayırabilecek misiniz?"`],
+    ['cin',`Gölge Cin ince bir tuzak kurdu. Şıkları dikkatle okuyun!`],
+    ['defne',`Kalenin üçüncü mührü alev alev yanıyor. İnci ve Kerem dikkatle cümleyi okuyor!`],
+    ['cin',`Gölge Cin şaşkın, sadece iki kilit kaldı! Bu kilidi de açın.`],
+    ['defne',`İnci ve Kerem el ele verdi. Bu soruyu bilirseniz Ümit Öğretmen'in yanına, kütüphaneye dönecekler!`]]
+};
+const q=(level,question,options,correctIndex,explanation,hint)=>({level,question,hint,options,correctIndex,explanation});
+const ad=(...a)=>({...q(5,...a),ad:true});
+const HAVUZ = [
+q(1,`Köprüden geçmek için benzetme (teşbih) içeren kartı seçin:`,[`Rüzgâr camlara vurup öfkeyle ağladı.`,`Aslan gibi cesur çocuklar köprüye yürüdü.`,`Güneş bize bakıp "Günaydın!" dedi.`,`Bu çanta o kadar ağır ki dünyayı içine koymuşsunuz.`],1,`Çocuklar cesurluk yönüyle aslana benzetilmiştir.`,`Bir varlığın, ortak bir özelliği yüzünden başka bir varlığa benzetildiği cümleyi arayın.`),
+q(1,`Hangi cümlede benzetme sanatı vardır?`,[`Kar taneleri pamuk gibi sessizce toprağa kondu.`,`Yağmur damlaları sevinçten dans ederek düştü.`,`O kadar çok ağladım ki gözlerimden seller aktı.`,`Kerem kütüphanedeki kitapları sıraya dizdi.`],0,`Kar taneleri yumuşaklık yönüyle pamuğa benzetilmiştir.`,`"Gibi" ve "kadar" sözcükleri çoğu zaman benzetmenin habercisidir.`),
+q(1,`"Yanakları elma gibi kıpkırmızı olmuştu." cümlesiyle aynı sanatı taşıyan cümle hangisidir?`,[`Yaşlı çınar ağacı derin bir iç çekti.`,`Minik kuş "Beni unutmayın!" diye öttü.`,`Dişleri inci gibi bembeyaz parlıyordu.`,`Çocuğun sesi bütün şehri titretti.`],2,`Dişler parlaklık ve beyazlık yönüyle inciye benzetilmiştir.`,`Önce verilen cümledeki sanatı bulun: Yanaklar neye benzetilmiş? Aynısını arayın.`),
+q(2,`Hangi cümlede konuşma olmadan kişileştirme (teşhis) yapılmıştır?`,[`Buz gibi su içince boğazım üşüdü.`,`Minik kedi "Sütümü ver!" diye miyavladı.`,`Yorgun güneş dağların ardından hüzünle el salladı.`,`Çantamı açınca içinden bir dünya kitap çıktı.`],2,`Yorgunluk, hüzün ve el sallama insana ait özelliklerdir.`,`Konuşmayan ama insan gibi hisseden veya davranan bir varlık arayın.`),
+q(2,`Konuşma içermeyen, yalnızca kişileştirme olan cümle hangisidir?`,[`İnci sabah sıcak çorbasını içti.`,`Kelebek, "Beni sakın yakalama!" dedi.`,`Deniz ayna gibi dümdüz ve parlaktı.`,`Kır çiçekleri baharın gelişine neşeyle gülümsüyordu.`],3,`Çiçeklere gülümseme özelliği verilmiş, konuşturulmamıştır.`,`Tırnak içinde söz varsa o konuşturmadır; onu eleyin.`),
+q(2,`Hangisinde doğadaki bir varlığa insan özelliği verilmiştir?`,[`Yalnız kalan sokak lambası sessizce ağlıyordu.`,`Korkudan kalbim kuş gibi çarpıyordu.`,`Bir of çeksem karşıki dağlar yıkılır.`,`Öğrenciler bahçede sıraya girip bekledi.`],0,`Sokak lambasına ağlama ve yalnızlık özelliği verilmiştir.`,`Hangi cümlede insan olmayan bir varlık, insana özgü bir duygu yaşıyor?`),
+q(3,`Hangi cümlede konuşturma (intak) sanatı vardır?`,[`Yaşlı çınar ağacı derin bir iç çekti.`,`Elma seslendi: "Beni erken koparma!"`,`Gökyüzü mavi bir çarşaf gibiydi.`,`Öyle sıcak ki taşlar bile eriyecek.`],1,`Elma doğrudan konuşturulmuştur.`,`Konuşturmada insan dışındaki varlık gerçekten söz söyler.`),
+q(3,`Hangisi gerçek bir konuşturma örneğidir?`,[`Ağaçlar rüzgârla birbirine dert yanıyordu.`,`Kerem bir anda fenerini kapatıp sustu.`,`Karınca, "Kışlık hazırlığını yazdan yap," dedi.`,`Gök gürleyince sanki yer yerinden oynadı.`],2,`Karıncanın söylediği söz doğrudan aktarılmıştır.`,`Söylenen sözün kendisini cümlede görebiliyor musunuz?`),
+q(3,`Vadi kapısını açacak konuşturma cümlesini seçin:`,[`Defterim bana "Beni düzenli kullan," diye fısıldadı.`,`Kalem kutusu masanın köşesinde uyukluyordu.`,`Çocuk ceylan gibi hızla koşup uzaklaştı.`,`Bin yıl uyusam yine de uykum açılmaz.`],0,`İnsan dışı bir varlık olan defter konuşturulmuştur.`,`Uyuklamak bir davranıştır, söz söylemek değildir. Söz söyleyen eşyayı bulun.`),
+q(4,`Hangi cümlede abartma (mübalağa) vardır?`,[`Gözyaşları koskoca bir denize dönüştü.`,`Yanakları elma gibi kıpkırmızı olmuştu.`,`Okul zili "Hadi teneffüse!" diye bağırdı.`,`İnci çantasını alıp durağa yürüdü.`],0,`Gözyaşının koskoca bir denize dönüşmesi aşırı büyütmedir.`,`Gerçekte olamayacak kadar büyütülmüş bir durum arayın.`),
+q(4,`Fırtınayı durduracak abartma cümlesi hangisidir?`,[`Bulutlar neşeyle gökyüzünde koşuşturdu.`,`Öğrenciler derste dikkatle not tuttu.`,`Saçları altın gibi parlıyordu.`,`Bir ah çeksem karşıki dağlar yıkılır.`],3,`Bir iç çekişle dağların yıkılması abartmadır.`,`Küçücük bir hareketin inanılmaz büyük bir sonucu olduğu cümleyi bulun.`),
+q(4,`Hangisinde bir durum olduğundan çok büyük gösterilmiştir?`,[`Rüzgâr bize şarkılar mırıldandı.`,`Karnım öyle acıktı ki bütün fırını yerim!`,`Kedi, "Bana süt getir!" dedi.`,`Kutu içi boş olduğu için hafifti.`],1,`Bütün fırını yemek abartılı bir anlatımdır.`,`"Bunu gerçekten yapabilir mi?" diye sorun. Cevap hayırsa abartma olabilir.`),
+q(5,`"Dağ kadar büyük çantam bana 'Artık beni taşıma!' diye ofladı." cümlesinde hangi söz sanatları bir arada vardır?`,[`Benzetme ve Kişileştirme (konuşma yok)`,`Sadece Benzetme ve Abartma`,`Benzetme, Abartma ve Konuşturma`,`Sadece Abartma`],2,`"Dağ kadar büyük" (benzetme + abartma), "Artık beni taşıma!" (konuşturma).`,`Cümleyi iki parçaya ayırın: "Dağ kadar büyük" ve tırnak içindeki söz.`),
+q(5,`Hangi cümlede konuşturma OLMADAN yalnızca kişileştirme yapılmıştır?`,[`Yorulmuş deniz, kıyıya sessizce yaslanıp iç geçirdi.`,`Papatya, "Güneşin doğuşunu özledim," diye fısıldadı.`,`Rüzgâr "Yeter artık!" diyerek kapıyı çarptı.`,`Aslan gibi kükreyen çocuk tüm sınıfı güldürdü.`],0,`Deniz yorulmuş ve iç geçirmiş ancak konuşturulmamıştır.`,`Önce tırnak içinde söz geçen kartları eleyin.`),
+q(5,`"Gözlerindeki ateş dünyayı yakacak kadar güçlüydü." cümlesinde hangi iki sanat öne çıkar?`,[`Konuşturma ve Kişileştirme`,`Benzetme ve Abartma`,`Sadece Kişileştirme`,`Sadece Konuşturma`],1,`"Dünyayı yakacak" abartma; "kadar" ile karşılaştırmalı benzetme kurulmuştur.`,`Bu cümlede konuşan biri var mı? Bir bakış dünyayı gerçekten yakabilir mi?`),
+q(5,`Hangi cümlede diğer üçünden FARKLI bir söz sanatı kullanılmıştır?`,[`Pamuk gibi yumuşak bulutlar geçti.`,`Güneş altın bir tepsi gibi parlıyordu.`,`Çocuk tilki kadar kurnaz davrandı.`,`Ağaçlar rüzgârla küs olup yapraklarını döktü.`],3,`Ağaçların küsmesi kişileştirmedir; diğer üç cümle benzetmedir.`,`"Gibi" ve "kadar" ile kurulan cümleleri işaretleyin. Geriye hangisi kalıyor?`),
+q(5,`"Dev gibi dalgalar gökyüzüne ulaştı ve gemiye 'Hoş geldin!' diye seslendi." cümlesinde aşağıdakilerden hangisi YOKTUR?`,[`Benzetme (Teşbih)`,`Abartma (Mübalağa)`,`Konuşturma (İntak)`,`Söz sanatı içermeyen düz anlatım`],3,`Cümlede benzetme, abartma ve konuşturma bir aradadır; düz anlatım yoktur.`,`"Dev gibi", "gökyüzüne ulaştı" ve "Hoş geldin!" sözlerinin her birinde hangi sanat var?`),
+q(1,`Hangi cümlede benzetme sanatı vardır?`,[`Rüzgâr, yaprakları neşeyle dans ettiriyordu.`,`Bahçedeki göl, mavi bir ayna gibi parlıyordu.`,`Kardeşim dün akşam bütün ödevini bitirdi.`,`Çantam ağırlaştığı için omzumu ağrıttı.`],1,`Göl, parlaklık yönünden mavi bir aynaya benzetilmiştir.`,`Bir varlığın başka bir varlıkla ortak yönünü ara.`),
+q(1,`“Yeni bisikletim ok gibi hızla ilerledi.” cümlesiyle aynı sanatı taşıyan cümle hangisidir?`,[`Eski masa, yorgunluktan hafifçe gıcırdadı.`,`Bugün derste çarpım tablosunu tekrar ettik.`,`Minik kedi, yün yumağı gibi yuvarlanıyordu.`,`Çiçek, “Beni sulamayı unutma.” dedi.`],2,`Örnekte bisiklet oka, doğru şıkta ise kedi yün yumağına benzetilmiştir.`,`İki varlığı ortak bir hareketle birbirine bağlayan cümleyi bul.`),
+q(1,`Hangi cümlede “gibi” kullanılmadan bir benzetme yapılmıştır?`,[`Yağmur bütün gece okul bahçesine yağdı.`,`Küçük kardeşim evde yaramaz bir sincaptır.`,`Kütüphanedeki kitaplar sessizce dinleniyordu.`,`Oyun oynarken topu yanlışlıkla uzağa attım.`],1,`Kardeş, hareketlilik yönünden bir sincaba benzetilmiştir.`,`Bir insan doğrudan başka bir varlığın adıyla anılmış olabilir.`),
+q(1,`Hangi seçenekte benzetme sanatı YOKTUR?`,[`Sıcak çay, soğuk havada ateş gibi içimizi ısıttı.`,`Yol boyunca uzanan tarlalar altın gibi sararmıştı.`,`Buz tutan sokak, kaygan bir cam kadar parlaktı.`,`Sınıfımızın penceresinden yemyeşil park görünür.`],3,`Parkın pencereden görünmesi düz anlatımdır; benzetme içermez.`,`Sadece olan durumu düz biçimde anlatan cümleyi seç.`),
+q(1,`“Köpeğimizin tüyleri ipek kadar yumuşaktı.” cümlesinde tüyler neye benzetilmiştir?`,[`Köpeğe`,`İpeğe`,`Tüylere`,`Yumuşaklığa`],1,`Köpeğin tüyleri, yumuşaklık yönünden ipeğe benzetilmiştir.`,`Köpeğin tüyleri hangi yumuşak maddeye benzetiliyor?`),
+q(1,`Hangi cümledeki benzetme, hız yönünden kurulmuştur?`,[`Pencere, soğuk rüzgârda hafifçe titredi.`,`Defterimdeki yazılar çok düzenli.`,`Yarışçı, bitiş çizgisini şimşek gibi geçti.`,`Akşam yemeğinde mercimek çorbası vardı.`],2,`Yarışçı, hızlı olma özelliği yüzünden şimşeğe benzetilmiştir.`,`Çabuk gerçekleşen bir doğa olayına benzetilen durumu bul.`),
+q(2,`Hangi cümlede konuşma olmadan kişileştirme sanatı vardır?`,[`Yüzü güneşten kızardığı için gölgeye geçti.`,`Yaşlı çınar ağacı, çocukları sevgiyle kucakladı.`,`Defterim çantamın içinde olduğu için ıslanmadı.`,`Okul bahçesindeki çimlerin boyu oldukça uzadı.`],1,`Sevgiyle kucaklamak insana özgüdür; ağaca verilerek kişileştirilmiştir.`,`İnsanlara özgü bir duygu ya da davranışı ağaçta ara.`),
+q(2,`“Kış gelince evin bacası soğuktan üşüdü.” cümlesiyle aynı sanatı taşıyan cümle hangisidir?`,[`Sınıfımızdaki sıralar mavi renge boyandı.`,`Kardeşimle birlikte resim defterimi açtık.`,`Eski saat, duvarda uykuya daldı.`,`Yarın sabah erken kalkıp yürüyüş yapacağız.`],2,`Örnekte baca üşümüş, doğru şıkta ise saat uykuya dalmıştır.`,`Bir eşyanın insan gibi uyumasını ya da hissetmesini ara.`),
+q(2,`Hangi cümlede bir hayvana konuşma olmadan insan özelliği verilmiştir?`,[`Kedi, bahçedeki yüksek duvara zıpladı.`,`Kedi, sahibinin gecikmesine çok kırıldı.`,`Kedi, sütünü içince mindere uzandı.`,`Kedi, topun peşinden hızlıca koştu.`],1,`Birine kırılmak insana özgü bir duygudur; kedi kişileştirilmiştir.`,`Kediye özgü olmayan duygusal bir tepkiyi seç.`),
+q(2,`Hangi seçenekte kişileştirme sanatı YOKTUR?`,[`Kızgın dalgalar sahildeki kayalara vurdu.`,`Meraklı papatya, güneşe doğru gülümsedi.`,`Yalnız masa, sınıfın köşesinde bekliyordu.`,`Karanlık çökünce sokak lambaları yandı.`],3,`Lambaların yanması olağan bir durumdur; kişileştirme yoktur.`,`İnsan duygusu veya davranışı olmayan düz cümleyi bul.`),
+q(2,`Hangi cümlede bir eşya konuşma olmadan kişileştirilmiştir?`,[`Kalemim masanın üzerinden halıya düştü.`,`Kalemim mavi mürekkeple çok güzel yazıyor.`,`Kalemimi okul çantamın ön gözüne koydum.`,`Kalemim zor soruyu görünce inatçılık etti.`],3,`İnatçılık etmek insana özgüdür; kaleme verilerek kişileştirilmiştir.`,`Bir eşyanın insan gibi tavır takındığı cümleyi bul.`),
+q(3,`Hangi cümlede konuşturma sanatı vardır?`,[`Çiçek, sabah erkenden yapraklarını açtı.`,`Çiçek, “Güneşi görünce çok mutlu oldum.” dedi.`,`Çiçek, güneşin sıcaklığını hissedip sevindi.`,`Çiçek, bahçedeki en renkli varlık gibiydi.`],1,`Çiçek insan gibi konuşturulmuş ve sözü tırnak içinde verilmiştir.`,`İnsan dışı bir varlığın tırnak içindeki sözüne bak.`),
+q(3,`Rüzgâr, “Pencereyi kapat, üşürsün!” dedi. Bu cümleyle aynı sanatı taşıyan hangisidir?`,[`Rüzgâr, yaprakları bahçenin köşesine topladı.`,`Kaplumbağa, “Acele etmeye gerek yok.” dedi.`,`Kaplumbağa, evini sırtında taşıyan bir gezgindir.`,`Rüzgâr, bütün gece pencereleri sertçe salladı.`],1,`Hem örnekte hem doğru şıkta insan dışı bir varlık konuşturulmuştur.`,`Bir varlığın doğrudan kendi sözünü söylediği cümleyi bul.`),
+q(3,`Hangi cümlede konuşturma sanatı YOKTUR?`,[`Sincap, “Bu cevizler kışa yeter.” dedi.`,`Bulut, “Yağmur yağdırmaya hazırım.” dedi.`,`Saat, “Haydi, okula geç kalıyorsun!” dedi.`,`Öğretmenimiz, “Defterlerinizi açın.” dedi.`],3,`Öğretmen insandır; konuşması konuşturma sanatı sayılmaz.`,`Gerçekte konuşabilen bir insanın söylediği cümleyi seç.`),
+q(3,`Konuşturma sanatının bulunduğu cümle hangisidir?`,[`Papatya, arı gelince sevinçle yaprağını salladı.`,`Papatya, güneşli tarlada hızla büyümeye başladı.`,`Papatya, arıya “Biraz daha kal!” diye seslendi.`,`Papatya, bembeyaz bir yıldız gibi parıldıyordu.`],2,`Papatyanın arıya söz söylemesi konuşturma sanatıdır.`,`Bir çiçeğin kurduğu cümleyi tırnak içinde ara.`),
+q(3,`Kelebek, “Kanatlarım rengârenk!” diye övündü. Bu cümlede konuşturulan varlık hangisidir?`,[`Kanat`,`Kelebek`,`Renk`,`Çiçek`],1,`“Kanatlarım rengârenk!” sözünü söyleyen varlık kelebektir.`,`Tırnak içindeki sözü kimin söylediğine bak.`),
+q(3,`Hangi seçenekte bir eşya konuşturulmuştur?`,[`Çalar saat, her sabah saat yedide çalmaya başlar.`,`Çalar saat, komodinin üzerinde sessizce durdu.`,`Çalar saatin sesi odaya neşe veriyordu.`,`Çalar saat, “Uyanma vakti geldi!” diye bağırdı.`],3,`Çalar saat tırnak içinde konuşturularak intak sanatı yapılmıştır.`,`Cansız bir varlığın söz söylediği cümleyi seç.`),
+// Sanatın adını soranlar: bölüm adı cevabı ele vermesin diye finalde, oyun başına en çok 2 tane gelir.
+ad(`Bir varlığın ortak yön yüzünden başka bir varlığa benzetildiği sanat hangisidir?`,[`Kişileştirme`,`Konuşturma`,`Benzetme`,`Abartma`],2,`Ortak bir özellik üzerinden benzerlik kurma sanatına benzetme denir.`,`İki farklı varlık arasında benzerlik kurulur.`),
+ad(`“Babamın sesi gür bir davul kadar güçlüydü.” cümlesinde hangi söz sanatı vardır?`,[`Düz anlatım`,`Benzetme`,`Kişileştirme`,`Konuşturma`],1,`Babanın sesi, güçlü olma yönünden gür bir davula benzetilmiştir.`,`Sesin gücünün neyle kıyaslandığına dikkat et.`),
+ad(`“Gökyüzünde gezen uçurtma bir kuş gibiydi,\nSüzülüp usulca maviye erişti.” dizelerinde hangi sanat vardır?`,[`Konuşturma`,`Abartma`,`Kişileştirme`,`Benzetme`],3,`Uçurtma, gökyüzünde süzülme yönünden bir kuşa benzetilmiştir.`,`Uçurtmanın gökyüzünde neyle aynı özelliğe sahip olduğuna bak.`),
+ad(`İnsan dışı bir varlığa konuşma olmadan insan özelliği verilmesine ne denir?`,[`Benzetme`,`Abartma`,`Kişileştirme`,`Örneklendirme`],2,`İnsan dışı varlıklara insan özelliği verme sanatına kişileştirme denir.`,`Varlık söz söylemez ama insan gibi davranır ya da hisseder.`),
+ad(`“Utangaç güneş, bulutların arkasına saklandı.” cümlesinde hangi sanat vardır?`,[`Konuşturma`,`Benzetme`,`Abartma`,`Kişileştirme`],3,`Utangaç olmak insana özgüdür; güneş söz söylemeden kişileştirilmiştir.`,`Güneşin bir söz söyleyip söylemediğine ve duygusuna bak.`),
+ad(`“Yorgun rüzgâr dinlendi tepenin ardında,\nÜzüldü sonbahar yaprağı sarardığında.” dizelerinde hangi sanat vardır?`,[`Benzetme`,`Kişileştirme`,`Konuşturma`,`Abartma`],1,`Rüzgâra yorgunluk, yaprağa üzülme özelliği verilerek kişileştirilmiştir.`,`Yorulma ve üzülme duygularının kime verildiğine dikkat et.`),
+ad(`“Baharın gelişiyle kuşlar neşeli şarkılar besteledi.” cümlesindeki sanat hangisidir?`,[`Kişileştirme`,`Benzetme`,`Abartma`,`Düz anlatım`],0,`Bestecilik insana özgüdür; kuşlara verilerek kişileştirme yapılmıştır.`,`Şarkı bestelemek gerçekte kimin yaptığı bir iştir?`),
+ad(`İnsan dışı bir varlığın tırnak içinde söz söylemesine ne ad verilir?`,[`Benzetme`,`Abartma`,`Konuşturma`,`Kişileştirme`],2,`İnsan dışı varlıkların konuşturulmasına konuşturma sanatı denir.`,`Varlık yalnızca hissetmez, doğrudan söz söyler.`),
+ad(`Şu cümlede hangi sanat vardır: Kitap, “Beni dikkatli oku!” diye seslendi.`,[`Benzetme`,`Konuşturma`,`Abartma`,`Düz anlatım`],1,`Kitap doğrudan söz söylediği için konuşturma sanatı kullanılmıştır.`,`Kitabın söylediklerinin bir söz olup olmadığına dikkat et.`),
+ad(`Karınca şöyle seslendi:\n“Kışın üşümek istemezsen çalış şimdi!” dizelerinde hangi sanat vardır?`,[`Benzetme`,`Abartma`,`Düz anlatım`,`Konuşturma`],3,`Karınca söz söylediği için bu dizelerde konuşturma sanatı vardır.`,`Tırnak içinde bir varlığın ağzından çıkan cümleyi fark et.`)
 ];
 
-// Hazır soruların ses kayıtları: assets/ses/soru-01.mp3 ... (tek numaralar İnci, çiftler Kerem).
-const imza=s=>JSON.stringify([s.story,s.question,s.options]);
-const KAYIT=new Map(VARSAYILAN.map((s,i)=>[imza(s),`assets/ses/soru-${String(i+1).padStart(2,'0')}.mp3`]));
 
 /* ---------- Yardımcılar ve kayıt ---------- */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -338,7 +384,7 @@ if(tts)try{tts.getVoices()}catch{}
 function soruyuOku(){
   if(ayar.sessiz)return bildir('Ses kapalı. Önce sesi açın.');
   if(!kayit.paused||(tts&&tts.speaking))return sus();
-  const s=o.sira[o.i],yol=KAYIT.get(imza(s));
+  const s=o.sira[o.i],yol=s.ses;
   if(!yol)return cihazOku(s);
   kayit.src=yol;
   kayit.play().catch(e=>{if(e.name==='AbortError')return;kayit.pause();if(ekran==='oyun'&&o.sira[o.i]===s)cihazOku(s)}); // kayıt açılamazsa cihazın sesi
@@ -399,7 +445,7 @@ function goster(e){ekran=e;for(const x of EKRAN)$('#'+x).hidden=x!==e;if(e!=='ka
 const ISIM={cin:'Gölge Cin',defne:'İnci',kerem:'Kerem'};
 function portre(d,a,isim){
   const ayni=d.dataset.a===a;d.dataset.a=a;d.className='figur '+(ISIM[a]?a:'')+(ayni&&isim?'':' gel');d.replaceChildren();
-  if(ISIM[a]){const g=el('img');g.src=`assets/${a}.webp`;g.alt='';d.append(g);if(isim){const n=el('p','',ISIM[a]);n.id='isim';d.append(n)}}
+  if(ISIM[a]){const g=el('img');g.src=`assets/${a==="cin"?"cin-sevimli":a}.webp`;g.alt='';d.append(g);if(isim){const n=el('p','',ISIM[a]);n.id='isim';d.append(n)}}
   else d.append(el('span','emoji',a));
 }
 // Harita simgeleri: köprü, ağaç, konuşma balonu, dağ, kale
@@ -444,8 +490,20 @@ let kilit; // ekranın kararmasını önler
 async function uyanik(){try{kilit=await navigator.wakeLock.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ekran==='oyun')uyanik()});
 
+const karistir=l=>{for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
+// Son oyunlarda sorulanlar sona kalır: havuz bitmeden aynı soru yeniden gelmez.
+let gorulen=(l=>Array.isArray(l)?l:[])(oku('ksi_gorulen',[]));
+function soruSec(level){
+  const son=s=>gorulen.indexOf(s.question+s.options);let adSay=0;
+  const h=karistir(HAVUZ.filter(s=>s.level===level)).sort((a,b)=>son(a)-son(b)).filter(s=>!s.ad||++adSay<=2);
+  return karistir(h.slice(0,HIKAYE[level].length)).map((s,i)=>{
+    const sik=karistir([0,1,2,3]),[avatar,story]=HIKAYE[level][i];
+    return {...s,avatar,story,options:sik.map(k=>s.options[k]),correctIndex:sik.indexOf(s.correctIndex),no:s.question+s.options};
+  });
+}
+function gorulduYaz(s){gorulen=[...gorulen.filter(x=>x!==s.no),s.no];yaz('ksi_gorulen',gorulen)}
 function yeniOyun(){
-  const sira=[1,2,3,4,5].flatMap(b=>VARSAYILAN.filter(s=>s.level===b));
+  const sira=[1,2,3,4,5].flatMap(soruSec);
   o={sira,i:0,can:3,bitti:false,cozuldu:false,puan:0,seri:0,ilk:true};uyanik();bolumAc();
 }
 function bolumAc(){
@@ -461,7 +519,7 @@ function canCiz(kir){
 }
 function soruAc(){
   const s=o.sira[o.i],n=s.level,ayni=o.sira.filter(x=>x.level===n),no=ayni.indexOf(s)+1;
-  o.cozuldu=false;o.ilk=true;sus();puanCiz();
+  gorulduYaz(s);o.cozuldu=false;o.ilk=true;sus();puanCiz();
   $('#sahne').innerHTML=manzara(n);
   const h=$('#harita');h.replaceChildren();
   BOLUMLER.forEach((b,i)=>{const l=el('li',i+1<n?'bitti':i+1===n?'simdi':'');const m=el('span','no');m.innerHTML=`<svg viewBox="0 0 24 24" fill-rule="evenodd"><path d="${i+1<n?'M9.5 19.5L3 13l2.5-2.5 4 4L18.5 5 21 7.5z':SIMGE[i]}"/></svg>`;l.append(m,el('span','',b.ad));if(i+1===n)l.setAttribute('aria-current','step');h.append(l)});

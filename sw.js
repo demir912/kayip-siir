@@ -1,18 +1,15 @@
 // Çevrimdışı önbellek. Dosyaları değiştirince sürüm numarasını artırın.
 const SURUM = 'kayip-siir-web-v2';
 const TEMEL = ['./', './index.html', './manifest.json', './assets/hero_2d.jpg', './assets/umit_ogretmen.jpg',
-  './assets/defne.webp', './assets/kerem.webp', './assets/cin.webp', './assets/parsomen.webp',
+  './assets/defne.webp', './assets/kerem.webp', './assets/cin-sevimli.webp', './assets/parsomen.webp',
   ...['grenze', 'alegreya', 'alegreya-i', 'asans'].flatMap(f => [`./assets/yazi/${f}-latin.woff2`, `./assets/yazi/${f}-latin-ext.woff2`]),
   './assets/icon-192.png', './assets/icon-512.png'];
-// Eksik olsalar da kurulum bozulmaz.
-const SESLER = Array.from({ length: 17 }, (_, i) => `./assets/ses/soru-${String(i + 1).padStart(2, '0')}.mp3`);
 
 // Bilerek skipWaiting/claim yok: açık sayfayı devralmak oyunu yarıda bozabilir. Yeni sürüm sonraki açılışta geçerli olur.
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(SURUM);
     await c.addAll(TEMEL);
-    await Promise.allSettled(SESLER.map(v => c.add(v)));
   })());
 });
 
