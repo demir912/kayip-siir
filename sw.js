@@ -1,5 +1,5 @@
 // Çevrimdışı önbellek. Dosyaları değiştirince sürüm numarasını artırın.
-const SURUM = 'kayip-siir-web-v5';
+const SURUM = 'kayip-siir-web-v6';
 const TEMEL = ['./', './index.html', './hikaye/', './sonsuz/', './assets/mod-hikaye.jpg', './assets/mod-sonsuz.jpg', './assets/giris-kapak.jpg', './manifest.json', './assets/hero_2d.jpg', './assets/sonsuz-kapak.jpg', './assets/umit_ogretmen.jpg',
   './assets/defne.webp', './assets/kerem.webp', './assets/cin-sevimli.webp', './assets/parsomen.webp',
   ...['grenze', 'alegreya', 'alegreya-i', 'asans'].flatMap(f => [`./assets/yazi/${f}-latin.woff2`, `./assets/yazi/${f}-latin-ext.woff2`]),
