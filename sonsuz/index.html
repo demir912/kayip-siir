@@ -43,7 +43,7 @@ button{cursor:pointer;touch-action:manipulation}
 .dugme svg{width:1.35em;height:1.35em;vertical-align:-.3em;margin-right:.4em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 
 /* Açılış */
-#acilis,#kazandi,#kaybetti{background-size:cover;background-position:center 30%}
+#acilis,#kaybetti{background-size:cover;background-position:center 30%}
 #acilis{background-image:linear-gradient(90deg,#0d0a1cf2 0,#0d0a1cb8 34%,#0d0a1c00 62%),linear-gradient(0deg,#0d0a1ce6 0,#0d0a1c00 30%),url(../assets/sonsuz-kapak.jpg);justify-content:center;padding:2rem 4rem}
 #acilis h1,.sonuc h2{font:800 6.6rem/1.02 var(--baslik);color:#ffcf5a;text-shadow:0 -.06rem 0 #fff3c0,0 .1rem 0 #c27a1c,0 .2rem 0 #a05d10,0 .3rem 0 #7c430a,0 .4rem 0 #4a2404,0 .7rem 1.4rem #000;letter-spacing:.005em}
 #acilis h1{max-width:8ch}
@@ -80,8 +80,9 @@ button{cursor:pointer;touch-action:manipulation}
 .kalp.son{animation:nabiz .55s infinite alternate}
 .kalp.kir{animation:kir .7s}
 @keyframes kir{0%{transform:scale(1.5) rotate(-12deg);filter:brightness(3)}40%{transform:scale(1.25) rotate(12deg)}}
-#ilerleme{flex:1;min-width:0;align-self:center;height:1.5rem;border:.2rem solid transparent;border-radius:1rem;overflow:hidden;background:linear-gradient(180deg,#120a27,#241848) padding-box,var(--metal) border-box;box-shadow:0 0 0 .13rem var(--koyu),0 .3rem .7rem #000a}
-#ilerleme i{display:block;height:100%;width:0;border-radius:1rem;background:linear-gradient(180deg,#8ffbe8,#1fb9a2);transition:width .4s}
+#canYolu{flex:1;min-width:0;align-self:center;position:relative;height:2.3rem;border:.2rem solid transparent;border-radius:1rem;overflow:hidden;background:linear-gradient(180deg,#120a27,#241848) padding-box,var(--metal) border-box;box-shadow:0 0 0 .13rem var(--koyu),0 .3rem .7rem #000a}
+#canYolu span{position:absolute;inset:0;display:grid;place-items:center;font:800 1.35rem/1 var(--hud);white-space:nowrap;color:#fff;text-shadow:0 0 .3rem #000,0 .1rem .2rem #000}
+#canYolu i{display:block;height:100%;width:0;border-radius:1rem;background:linear-gradient(180deg,#ff6b80,#c3183a);transition:width .4s}
 .arac{display:flex;gap:.55rem}
 .arac button{width:3.5rem;height:3.5rem;display:grid;place-items:center;border-radius:50%;border:.2rem solid transparent;color:#ffe9b8;padding:0;background:linear-gradient(180deg,#43337c,#1c123b) padding-box,var(--metal) border-box;box-shadow:0 0 0 .13rem var(--koyu),0 .3rem .6rem #000a,inset 0 .12rem 0 #ffffff3d}
 .arac button:active{transform:translateY(.15rem)}
@@ -146,11 +147,8 @@ button{cursor:pointer;touch-action:manipulation}
 .rekor{font-weight:800;color:#5ff5de;margin:.2rem 0 1rem!important}
 
 /* Sonuç */
-#kazandi{background:var(--gece);align-items:flex-end;justify-content:center;padding:3rem 3rem}
-#kazandi::before{content:"";position:absolute;inset:0 42% 0 0;background:linear-gradient(90deg,#0d0a1c00 72%,#0d0a1c),url(../assets/umit_ogretmen.jpg) 51% 30%/cover}
-#kazandi .sonuc{position:relative;width:38vw}
 #kaybetti{background-image:linear-gradient(90deg,#0d0a1cf5 0,#0d0a1cc4 45%,#28083a66),url(../assets/sonsuz-kapak.jpg);justify-content:center;padding:3rem 4rem}
-.sonuc{max-width:33rem}
+.sonuc{position:relative;max-width:33rem}
 .sonuc h2{font-size:5.4rem}
 .sonuc p{font-size:1.75rem;margin:1.1rem 0 1.5rem;text-shadow:0 0 .7rem #000}
 #konfeti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -161,11 +159,10 @@ button{cursor:pointer;touch-action:manipulation}
 @media (orientation:portrait){
  html{font-size:clamp(9px,min(2.3vw,1.5vh),30px)}
  #acilis{justify-content:flex-end;padding-bottom:4rem;background:linear-gradient(0deg,#0d0a1c 38%,#0d0a1c00 74%),url(../assets/sonsuz-kapak.jpg) 66% 0/auto 64% no-repeat,#0d0a1c}#kaybetti{background-position:center,66% 30%}
- #ust{flex-wrap:wrap;justify-content:space-between}#ilerleme{order:3;flex:1 0 100%}
+ #ust{flex-wrap:wrap;justify-content:space-between}#canYolu{order:3;flex:1 0 100%}
  #soruPanel{grid-template-columns:1fr auto;grid-template-rows:14.5rem minmax(0,1fr)}#parsomen{grid-column:1/-1;grid-row:2;padding:2.4rem 2.6rem 1.2rem}#sag{gap:.5rem}#sayac{width:9.5rem;height:9.5rem}
  #skorlar{position:static;margin-top:1.6rem;width:100%;max-width:34rem}
  .figur{max-width:22rem}#kartlar{grid-template-columns:1fr;flex-basis:33%;gap:1rem}
- #kazandi{justify-content:flex-end;align-items:center}#kazandi::before{inset:0 0 40%;background:linear-gradient(180deg,#0d0a1c00 70%,#0d0a1c),url(../assets/umit_ogretmen.jpg) 51% 30%/cover}#kazandi .sonuc{width:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -174,7 +171,7 @@ button{cursor:pointer;touch-action:manipulation}
 
 <main id="acilis" class="ekran">
   <h1>Sonsuz Mod</h1>
-  <p class="alt">Söz sanatlarını bil, puanları topla. Üç canın bitene kadar en yüksek skoru yap!</p>
+  <p class="alt">Söz sanatlarını bil, puanları topla. Her 10 doğruda bir can kazan, üç canın bitene kadar en yüksek skoru yap!</p>
   <div class="sira">
     <button class="dugme ana" id="basla">Başla</button>
 
@@ -191,7 +188,7 @@ button{cursor:pointer;touch-action:manipulation}
   <div id="ust">
     <div id="canlar" role="img"></div>
     <div id="puan" aria-live="off"><small>Puan</small><span>0</span></div>
-    <div id="ilerleme" aria-hidden="true"><i></i></div>
+    <div id="canYolu"><i></i><span></span></div>
     <div class="arac">
       <button id="sesDugme"></button>
       <button class="tamEkran" aria-label="Tam ekran" title="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -217,18 +214,11 @@ button{cursor:pointer;touch-action:manipulation}
   <div id="kartlar"></div>
 </section>
 
-<section id="kaybetti" class="ekran" hidden><div class="sonuc">
+<section id="kaybetti" class="ekran" hidden><canvas id="konfeti"></canvas><div class="sonuc">
   <h2>Üç can da bitti!</h2>
   <p class="skorBuyuk"></p><p class="rekor"></p>
-  <p>Pes etmek yok. Yeniden dene, skorunu yükselt!</p>
+  <p><span id="dogruSayi"></span> Yeniden dene, skorunu yükselt!</p>
   <div class="sira"><button class="dugme ana yeniden">Yeniden Başla</button><button class="dugme menu">Ana Menü</button></div>
-</div></section>
-
-<section id="kazandi" class="ekran" hidden><canvas id="konfeti"></canvas><div class="sonuc">
-  <h2 id="turYazi"></h2>
-  <p class="skorBuyuk"></p><p class="rekor"></p>
-  <p id="kalan"></p>
-  <div class="sira"><button class="dugme ana" id="turDevam">Devam Et</button><button class="dugme menu">Ana Menü</button></div>
 </div></section>
 
 <div id="bildirim" role="status" hidden></div>
@@ -237,10 +227,10 @@ button{cursor:pointer;touch-action:manipulation}
 'use strict';
 /* ---------- İçerik ---------- */
 const RENK = ['Kırmızı','Mavi','Yeşil','Sarı'], HARF = ['A','B','C','D'];
-// Bir turda her düzeyden kaç soru sorulur: 1 benzetme, 2 kişileştirme, 3 konuşturma, 4 abartma, 5 karışık ve zor.
-const ADET = {1:3, 2:3, 3:3, 4:3, 5:5};
+// Düzeyler: 1 benzetme, 2 kişileştirme, 3 konuşturma, 4 abartma, 5 karışık ve zor.
+const CAN_ICIN=10; // bu kadar doğruda bir can gelir (en çok 3 can)
 const q=(level,question,options,correctIndex,explanation,hint)=>({level,question,hint,options,correctIndex,explanation});
-const ad=(...a)=>({...q(5,...a),ad:true});
+const ad=(...a)=>q(5,...a);
 const HAVUZ = [
 q(1,`Benzetme (teşbih) içeren cümleyi seçin:`,[`Rüzgâr camlara vurup öfkeyle ağladı.`,`Aslan gibi cesur çocuklar köprüye yürüdü.`,`Güneş bize bakıp "Günaydın!" dedi.`,`Bu çanta o kadar ağır ki dünyayı içine koymuşsunuz.`],1,`Çocuklar cesurluk yönüyle aslana benzetilmiştir.`,`Bir varlığın, ortak bir özelliği yüzünden başka bir varlığa benzetildiği cümleyi arayın.`),
 q(1,`Hangi cümlede benzetme sanatı vardır?`,[`Kar taneleri pamuk gibi sessizce toprağa kondu.`,`Yağmur damlaları sevinçten dans ederek düştü.`,`O kadar çok ağladım ki gözlerimden seller aktı.`,`Kerem kütüphanedeki kitapları sıraya dizdi.`],0,`Kar taneleri yumuşaklık yönüyle pamuğa benzetilmiştir.`,`"Gibi" ve "kadar" sözcükleri çoğu zaman benzetmenin habercisidir.`),
@@ -276,7 +266,7 @@ q(3,`Hangi cümlede konuşturma sanatı YOKTUR?`,[`Sincap, “Bu cevizler kışa
 q(3,`Konuşturma sanatının bulunduğu cümle hangisidir?`,[`Papatya, arı gelince sevinçle yaprağını salladı.`,`Papatya, güneşli tarlada hızla büyümeye başladı.`,`Papatya, arıya “Biraz daha kal!” diye seslendi.`,`Papatya, bembeyaz bir yıldız gibi parıldıyordu.`],2,`Papatyanın arıya söz söylemesi konuşturma sanatıdır.`,`Bir çiçeğin kurduğu cümleyi tırnak içinde ara.`),
 q(3,`Kelebek, “Kanatlarım rengârenk!” diye övündü. Bu cümlede konuşturulan varlık hangisidir?`,[`Kanat`,`Kelebek`,`Renk`,`Çiçek`],1,`“Kanatlarım rengârenk!” sözünü söyleyen varlık kelebektir.`,`Tırnak içindeki sözü kimin söylediğine bak.`),
 q(3,`Hangi seçenekte bir eşya konuşturulmuştur?`,[`Çalar saat, her sabah saat yedide çalmaya başlar.`,`Çalar saat, komodinin üzerinde sessizce durdu.`,`Çalar saatin sesi odaya neşe veriyordu.`,`Çalar saat, “Uyanma vakti geldi!” diye bağırdı.`],3,`Çalar saat tırnak içinde konuşturularak intak sanatı yapılmıştır.`,`Cansız bir varlığın söz söylediği cümleyi seç.`),
-// Sanatın adını soranlar: turun son beş sorusunda, tur başına en çok 2 tane gelir.
+// Sanatın adını soranlar
 ad(`Bir varlığın ortak yön yüzünden başka bir varlığa benzetildiği sanat hangisidir?`,[`Kişileştirme`,`Konuşturma`,`Benzetme`,`Abartma`],2,`Ortak bir özellik üzerinden benzerlik kurma sanatına benzetme denir.`,`İki farklı varlık arasında benzerlik kurulur.`),
 ad(`“Babamın sesi gür bir davul kadar güçlüydü.” cümlesinde hangi söz sanatı vardır?`,[`Düz anlatım`,`Benzetme`,`Kişileştirme`,`Konuşturma`],1,`Babanın sesi, güçlü olma yönünden gür bir davula benzetilmiştir.`,`Sesin gücünün neyle kıyaslandığına dikkat et.`),
 ad(`“Gökyüzünde gezen uçurtma bir kuş gibiydi,\nSüzülüp usulca maviye erişti.” dizelerinde hangi sanat vardır?`,[`Konuşturma`,`Abartma`,`Kişileştirme`,`Benzetme`],3,`Uçurtma, gökyüzünde süzülme yönünden bir kuşa benzetilmiştir.`,`Uçurtmanın gökyüzünde neyle aynı özelliğe sahip olduğuna bak.`),
@@ -404,9 +394,9 @@ function manzara(n){
 }
 
 /* ---------- Ekranlar ---------- */
-const EKRAN=['acilis','oyun','kaybetti','kazandi'];
+const EKRAN=['acilis','oyun','kaybetti'];
 let ekran='acilis';
-function goster(e){ekran=e;for(const x of EKRAN)$('#'+x).hidden=x!==e;if(e!=='kazandi')konfetiDur()}
+function goster(e){ekran=e;for(const x of EKRAN)$('#'+x).hidden=x!==e;if(e!=='kaybetti')konfetiDur()}
 const FIGUR=['cin-sevimli','defne','kerem'];
 function portre(d,a){
   d.className='figur gel'+(a==='cin-sevimli'?' cin':'');
@@ -421,7 +411,7 @@ function kivilcim(k){
 }
 
 /* ---------- Puan ---------- */
-// Doğru: 100, ikinci denemede 50. İlk denemede hız bonusu (en çok 50) ve seri bonusu (en çok 50). Bitirince kalan can başına 200.
+// Doğru: 100, ikinci denemede 50. İlk denemede hız bonusu (en çok 50) ve seri bonusu (en çok 50).
 const SURE=45;
 const sayi=n=>n.toLocaleString('tr-TR');
 let skorlar=(l=>Array.isArray(l)?l.filter(x=>x&&Number.isFinite(x.p)):[])(oku('ksi_skorlar',[]));
@@ -434,13 +424,18 @@ function puanVer(){ // doğru cevabın puanı ve açıklaması
   const hiz=Math.ceil(50*sy.kalan/SURE),seri=Math.min(50,10*o.seri++),t=100+hiz+seri;
   o.puan+=t;puanCiz(true);return `+${t} puan`+(seri?` (${o.seri} doğru üst üste!)`:'');
 }
-function skorBitir(yer){ // sonucu yazar, cihazdaki ilk beşi saklar; aynı oyunun önceki turdaki kaydının yerine geçer
+function skorKaydet(){ // cihazdaki ilk beşi saklar; aynı oyunun önceki kaydının yerine geçer, önceki en iyi skoru döndürür
   skorlar=skorlar.filter(x=>x.t!==o.t);
   const eski=skorlar.length?skorlar[0].p:0;
   if(o.puan>0){skorlar=[...skorlar,{p:o.puan,t:o.t}].sort((a,b)=>b.p-a.p||a.t-b.t).slice(0,5);yaz('ksi_skorlar',skorlar)}
+  return eski;
+}
+function oyunBitir(){
+  const eski=skorKaydet(),yer='#kaybetti';
+  $('#dogruSayi').textContent=`${o.dogru} doğru cevap verdin.`;
   $(yer+' .skorBuyuk').textContent=sayi(o.puan)+' puan';
   $(yer+' .rekor').textContent=o.puan>eski?(eski?`Yeni rekor! Önceki en iyi skorun: ${sayi(eski)}`:'İlk skorun kaydedildi!'):`En iyi skorun: ${sayi(eski)}`;
-  skorCiz();
+  skorCiz();return o.puan>eski;
 }
 function skorCiz(){
   $('#skorlar ol').replaceChildren(...skorlar.map((x,i)=>{const l=el('li');l.append(el('span','',`${i+1}.`),el('span','',sayi(x.p)),el('span','',new Date(x.t).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})));return l}));
@@ -451,37 +446,41 @@ function skorCiz(){
 let o={sira:[],i:0,can:3,bitti:false,cozuldu:false,puan:0,seri:0,ilk:true};
 let kilit; // ekranın kararmasını önler
 async function uyanik(){try{kilit=await navigator.wakeLock.request('screen')}catch{}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ekran==='oyun')uyanik()});
+document.addEventListener('visibilitychange',()=>{if(ekran!=='oyun'||o.bitti)return;if(document.hidden)skorKaydet();else uyanik()});
 
 const karistir=l=>{for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
 // Son oyunlarda sorulanlar sona kalır: havuz bitmeden aynı soru yeniden gelmez.
 let gorulen=(l=>Array.isArray(l)?l:[])(oku('ksi_gorulen',[]));
-function soruSec(level){
-  const son=s=>gorulen.indexOf(s.question+s.options);let adSay=0;
-  const h=karistir(HAVUZ.filter(s=>s.level===level)).sort((a,b)=>son(a)-son(b)).filter(s=>!s.ad||++adSay<=2);
-  return karistir(h.slice(0,ADET[level])).map(s=>{
+function deste(){ // havuzun tamamı, her soru bir kez: önce hiç sorulmamışlar (kolay sekiz soruyla başlar), sonra en eskiden yeniye
+  const son=s=>gorulen.indexOf(s.question+s.options),h=karistir([...HAVUZ]);
+  const yeni=h.filter(s=>son(s)<0),eski=h.filter(s=>son(s)>=0).sort((a,b)=>son(a)-son(b));
+  const kolay=yeni.filter(s=>s.level<5).slice(0,8),l=[...kolay,...yeni.filter(s=>!kolay.includes(s))];
+  while(eski.length)l.push(...karistir(eski.splice(0,15))); // sıra hep aynı olmasın
+  return l.map(s=>{
     const sik=karistir([0,1,2,3]);
     return {...s,options:sik.map(k=>s.options[k]),correctIndex:sik.indexOf(s.correctIndex),no:s.question+s.options};
   });
 }
 function gorulduYaz(s){gorulen=[...gorulen.filter(x=>x!==s.no),s.no];yaz('ksi_gorulen',gorulen)}
-// Dört sanatın soruları karışık gelir, en zor beş soru sona kalır.
-const turSira=()=>[...karistir([1,2,3,4].flatMap(soruSec)),...soruSec(5)];
 function yeniOyun(){
-  o={sira:turSira(),i:0,can:3,bitti:false,cozuldu:false,puan:0,seri:0,ilk:true,tur:1,t:Date.now()};uyanik();soruAc();
+  o={sira:deste(),dogru:0,i:0,can:3,bitti:false,cozuldu:false,puan:0,seri:0,ilk:true,t:Date.now()};uyanik();soruAc();
 }
-function canCiz(kir){
+function canYolu(geldi){ // sıradaki cana kaç doğru kaldığını gösterir
+  const n=o.dogru%CAN_ICIN||(o.cozuldu&&o.dogru?CAN_ICIN:0);
+  $('#canYolu i').style.width=100*n/CAN_ICIN+'%';$('#canYolu span').textContent=n<CAN_ICIN?`+1 can: ${n}/${CAN_ICIN} doğru`:geldi?'+1 can geldi!':`${CAN_ICIN} doğru! Canların zaten tam.`;
+}
+function canCiz(kir,geldi){
   const c=$('#canlar');c.replaceChildren();c.setAttribute('aria-label',o.can+' can kaldı');
-  for(let i=0;i<3;i++){const sinif=i<o.can?(o.can===1?' son':''):' yok'+(kir&&i===o.can?' kir':'');
+  for(let i=0;i<3;i++){const sinif=i<o.can?(o.can===1?' son':''):' yok'+(kir&&i===o.can||geldi&&i===o.can-1?' kir':'');
     c.insertAdjacentHTML('beforeend',`<svg class="kalp${sinif}" viewBox="0 0 24 24"><path class="dis" d="M12 21.5C5 16 1.5 12.5 1.5 8a5.4 5.4 0 0110.5-1.8A5.4 5.4 0 0122.5 8c0 4.5-3.5 8-10.5 13.5z"/><path class="golge" d="M12 20C16.5 16.5 21 12.5 21.3 8.3c-2 4-5.3 6-9.8 6.5-3 .3-5.5-.8-7.3-2.3C6 15.3 9 17.7 12 20z"/><path class="isik" d="M4 8.5C3.8 6 5.5 4.5 7.3 4.6 8 4.7 8 5.5 7.3 5.7 5.8 6.2 5.3 7.2 5.2 8.5 5.1 9.3 4.1 9.3 4 8.5z"/></svg>`)}
 }
 function soruAc(){
   const s=o.sira[o.i];
   gorulduYaz(s);o.cozuldu=false;o.ilk=true;sus();puanCiz();
-  $('#sahne').innerHTML=manzara(1+(o.i*5/o.sira.length|0));
-  $('#ilerleme i').style.width=100*o.i/o.sira.length+'%';
+  $('#sahne').innerHTML=manzara(1+(o.i/5|0)%5);
+  canYolu();
   canCiz();portre($('#portre'),FIGUR[o.i%3]);
-  $('#yer').textContent=`${o.tur}. Tur · Soru ${o.i+1}/${o.sira.length}`;
+  $('#yer').textContent=`Soru ${o.i+1}`;
   $('#soru').textContent=s.question;
   $('#bilgi').hidden=true;$('#ileri').hidden=true;$('#sayac').hidden=false;$('#oku').hidden=false;
   const k=$('#kartlar');k.replaceChildren();
@@ -502,10 +501,11 @@ function cevap(i){
   if(ekran!=='oyun'||o.cozuldu||o.bitti||!kart||kart.disabled)return;
   const s=o.sira[o.i];sayacDur();sus();
   if(i===s.correctIndex){
-    o.cozuldu=true;ses.dogru();
+    o.cozuldu=true;if((o.dogru+1)%CAN_ICIN||o.can>2)ses.dogru();
     [...$('#kartlar').children].forEach(k=>k.disabled=true);kart.classList.remove('gir');kart.classList.add('dogruKart');kivilcim(kart);
-    bilgi('dogru',`Doğru! ${puanVer()}. ${s.explanation}`);
-    if(o.i===o.sira.length-1){o.bitti=true;const bu=o;setTimeout(()=>{if(o===bu&&ekran==='oyun')kazan()},2500);return}
+    const p=puanVer(),can=++o.dogru%CAN_ICIN===0&&o.can<3;
+    if(can){o.can++;canCiz(false,true);ses.bolum()}
+    canYolu(can);bilgi('dogru',`Doğru! ${p}${can?' ve 1 can':''}. ${s.explanation}`);
     $('#sayac').hidden=true;$('#oku').hidden=true;$('#ileri').hidden=false;$('#ileri').focus({preventScroll:true});
   }else{
     o.can--;o.ilk=false;o.seri=0;canCiz(true);ses.yanlis();kart.disabled=true;kart.classList.remove('gir');kart.classList.add('salla');
@@ -513,7 +513,7 @@ function cevap(i){
     if(o.can<=0){
       o.bitti=true;[...$('#kartlar').children].forEach(k=>k.disabled=true);
       bilgi('yanlis','Yanlış cevap. Üç can da bitti!');const bu=o;
-      setTimeout(()=>{if(o===bu&&ekran==='oyun'){skorBitir('#kaybetti');goster('kaybetti')}},1200);return;
+      setTimeout(()=>{if(o===bu&&ekran==='oyun'){const rekor=oyunBitir();goster('kaybetti');if(rekor)konfeti()}},1200);return;
     }
     bilgi('yanlis',`Yanlış! ${o.can} can kaldı. `+(s.hint?`İpucu: ${s.hint}`:'Tekrar düşünün.'));
     sy.kalan=0;sayacCiz();
@@ -521,14 +521,8 @@ function cevap(i){
 }
 function ileri(){
   if(!o.cozuldu||o.bitti||ekran!=='oyun')return;ses.tik();
-  o.i++;soruAc();
-}
-function turDevam(){ses.tik();o.tur++;o.i=0;o.bitti=o.cozuldu=false;o.sira=turSira();soruAc()}
-function kazan(){
-  const b=o.can*200,odul=o.can<3;o.puan+=b;if(odul)o.can++;skorBitir('#kazandi');
-  $('#turYazi').textContent=`${o.tur}. tur bitti!`;
-  $('#kalan').textContent=(odul?`Canların ${b} puan kazandırdı, 1 can da geri geldi.`:`Üç canınla ${b} puan daha kazandın!`)+' Devam edince sıra yeni sorularda.';
-  goster('kazandi');ses.bolum();konfeti();
+  if(++o.i===o.sira.length)o.sira.push(...deste());
+  soruAc();
 }
 
 /* Hız bonusu sayacı: süre bitince soru sürer, yalnızca bonus biter. */
@@ -567,9 +561,9 @@ function konfeti(){
 /* ---------- Düğmeler ve klavye ---------- */
 function menu(){sayacDur();sus();o={sira:[],i:0,can:3,bitti:true,puan:0,seri:0,ilk:true};goster('acilis')}
 $('#basla').onclick=()=>{ses.tik();yeniOyun()};
-$('#turDevam').onclick=turDevam;$('#ileri').onclick=ileri;$('#oku').onclick=soruyuOku;
+$('#ileri').onclick=ileri;$('#oku').onclick=soruyuOku;
 $('#sesDugme').onclick=()=>{ayar.sessiz=!ayar.sessiz;kaydetAyar();sus();sesCiz();ses.tik()};
-$('#cik').onclick=()=>{if(confirm('Oyun bitsin mi? Puanın kaydedilir.')){skorBitir('#kaybetti');menu()}};
+$('#cik').onclick=()=>{if(confirm('Oyun bitsin mi? Puanın kaydedilir.')){oyunBitir();menu()}};
 $$('.yeniden').forEach(b=>b.onclick=()=>yeniOyun());$$('.menu').forEach(b=>b.onclick=menu);
 $$('.tamEkran').forEach(b=>b.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();try{await screen.orientation.lock('landscape')}catch{}}}catch{bildir('Tam ekran için F11 tuşunu kullanın.')}});
 addEventListener('keydown',e=>{
