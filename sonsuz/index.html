@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0a1c">
-<meta name="robots" content="noindex"><title>Hikâye Modu | Kayıp Şiir'in İzinde</title>
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>Sonsuz Mod | Kayıp Şiir'in İzinde</title>
 <link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta property="og:title" content="Kayıp Şiir'in İzinde">
+<meta property="og:description" content="Söz sanatlarını bil, üç canın bitene kadar en yüksek skoru yap!">
+<meta property="og:image" content="https://demir912.github.io/kayip-siir/assets/icon-512.png">
 <style>
 @font-face{font-family:Grenze;font-weight:800;font-style:normal;font-display:swap;src:url(../assets/yazi/grenze-latin.woff2) format("woff2");unicode-range:U+20-7E,U+A1-FF,U+131,U+152-153,U+2013-2014,U+2018-201E,U+2026}
 @font-face{font-family:Grenze;font-weight:800;font-style:normal;font-display:swap;src:url(../assets/yazi/grenze-latin-ext.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-24F}
@@ -32,14 +35,12 @@ button{cursor:pointer;touch-action:manipulation}
 .dugme:hover{border-color:var(--altin)}
 .dugme.ana{background:var(--altin);border-color:#ffe09a;color:#2a1a00;font-weight:800;font-size:1.5rem;padding:.8rem 2.2rem}
 .dugme.ana:hover{background:#ffd26b}
-.ekran:not(#panel):not(#pinKutu) .dugme{position:relative;font-family:var(--hud);font-size:1.35rem;border:.2rem solid transparent;color:#ffe9b8;text-shadow:0 .1rem 0 #000a;
+.ekran .dugme{position:relative;font-family:var(--hud);font-size:1.35rem;border:.2rem solid transparent;color:#ffe9b8;text-shadow:0 .1rem 0 #000a;
  background:linear-gradient(180deg,#43337c,#231749 55%,#1a1038) padding-box,var(--metal) border-box;box-shadow:0 0 0 .14rem var(--koyu),0 .38rem 0 .1rem #0a0418,0 .7rem 1rem #0009,inset 0 .12rem 0 #ffffff3d;transition:transform .08s,box-shadow .08s,filter .15s}
-.ekran:not(#panel):not(#pinKutu) .dugme.ana{color:#3b1c00;text-shadow:0 .09rem 0 #fff6cf;font:800 2rem/1.1 var(--baslik);background:linear-gradient(180deg,#ffeaa0,#f8bf3d 48%,#e2951d 52%,#f3b436) padding-box,var(--metal) border-box;box-shadow:0 0 0 .14rem var(--koyu),0 .45rem 0 .1rem #5b2c06,0 .9rem 1.4rem #000a,inset 0 .14rem 0 #fffbe3}
-.ekran:not(#panel):not(#pinKutu) .dugme:hover{filter:brightness(1.12)}
-.ekran:not(#panel):not(#pinKutu) .dugme:active{transform:translateY(.32rem);box-shadow:0 0 0 .14rem var(--koyu),0 .08rem 0 .1rem #0a0418,inset 0 .12rem 0 #ffffff3d}
+.ekran .dugme.ana{color:#3b1c00;text-shadow:0 .09rem 0 #fff6cf;font:800 2rem/1.1 var(--baslik);background:linear-gradient(180deg,#ffeaa0,#f8bf3d 48%,#e2951d 52%,#f3b436) padding-box,var(--metal) border-box;box-shadow:0 0 0 .14rem var(--koyu),0 .45rem 0 .1rem #5b2c06,0 .9rem 1.4rem #000a,inset 0 .14rem 0 #fffbe3}
+.ekran .dugme:hover{filter:brightness(1.12)}
+.ekran .dugme:active{transform:translateY(.32rem);box-shadow:0 0 0 .14rem var(--koyu),0 .08rem 0 .1rem #0a0418,inset 0 .12rem 0 #ffffff3d}
 .dugme svg{width:1.35em;height:1.35em;vertical-align:-.3em;margin-right:.4em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.dugme.kucuk{padding:.35rem .8rem;min-height:2.6rem}
-.dugme.tehlike{border-color:#a83a4b;color:#ffb8c0}
 
 /* Açılış */
 #acilis,#kazandi,#kaybetti{background-size:cover;background-position:center 30%}
@@ -50,11 +51,12 @@ button{cursor:pointer;touch-action:manipulation}
 #acilis .alt{font-size:1.65rem;max-width:21em;margin:1.2rem 0 1.8rem;text-shadow:0 0 .8rem #000}
 .modlar{display:inline-flex;align-items:center;text-decoration:none}
 .sira{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
-#girisVideo{position:absolute;right:max(3rem,env(safe-area-inset-right));bottom:2.6rem;width:20rem;aspect-ratio:16/9;padding:0;overflow:hidden;border:.24rem solid transparent;border-radius:1.1rem;color:#fff;background:url(../assets/giris-kapak.jpg) center/cover padding-box,var(--metal) border-box;box-shadow:0 0 0 .15rem var(--koyu),0 .5rem 0 .1rem #0a0418,0 1.2rem 2rem #000b;transition:transform .12s,filter .15s}
-#girisVideo:hover{filter:brightness(1.12)}#girisVideo:active{transform:translateY(.25rem)}
-#girisVideo i{position:absolute;left:50%;top:42%;width:4.6rem;height:4.6rem;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;border:.24rem solid transparent;background:linear-gradient(180deg,#ffeaa0,#f3a92a) padding-box,var(--metal) border-box;box-shadow:0 0 0 .15rem var(--koyu),0 0 2rem #ffb52eaa}
-#girisVideo svg{width:2.2rem;height:2.2rem;margin-left:.3rem;fill:#3b1c00}
-#girisVideo span{position:absolute;inset:auto 0 0;padding:2rem 1rem .6rem;text-align:left;font:800 1.55rem/1.1 var(--baslik);text-shadow:0 .1rem .3rem #000;background:linear-gradient(0deg,#05020ef2,#05020e00)}
+#skorlar{position:absolute;right:max(3rem,env(safe-area-inset-right));bottom:2.6rem;width:21rem;padding:1.1rem 1.5rem 1.2rem;border:.24rem solid transparent;border-radius:1.1rem;background:linear-gradient(180deg,#2b1f56f2,#140c2cf2) padding-box,var(--metal) border-box;box-shadow:0 0 0 .14rem var(--koyu),0 .6rem 1.4rem #000b}
+#skorlar h2{font:800 1.9rem/1.1 var(--baslik);color:#ffcf5a;margin-bottom:.5rem}
+#skorlar p{font-size:1.45rem;line-height:1.25;color:#e6dcfa}
+#skorlar ol{list-style:none;padding:0;font:800 1.6rem/1.45 var(--hud);font-variant-numeric:tabular-nums}
+#skorlar li{display:flex;justify-content:space-between;gap:1rem;color:#d5c8ee}
+#skorlar li:first-child{color:#ffe49a;font-size:2.1rem}
 #imza{margin-top:2rem;font-size:1.6rem;font-weight:600;text-shadow:0 0 .6rem #000}
 #imza b{color:var(--altin)}
 
@@ -68,8 +70,6 @@ button{cursor:pointer;touch-action:manipulation}
 #hasar{position:absolute!important;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 9rem 2.5rem #e0102a;z-index:4}
 .sarsil #hasar{animation:hasar .8s}
 @keyframes hasar{20%{opacity:1}}
-#oyun.acele #hasar{animation:acele .5s infinite alternate}
-@keyframes acele{to{opacity:.55}}
 
 /* Üst şerit */
 #ust{display:flex;align-items:flex-start;gap:1.2rem;z-index:2}
@@ -114,7 +114,7 @@ button{cursor:pointer;touch-action:manipulation}
 #yer i.var{background:#2fe0c4;border-color:#d5fff7;box-shadow:0 0 .6rem #2fe0c4}#yer i.su{background:#ffc93f;border-color:#fff3c4;box-shadow:0 0 .7rem #ffc93f}
 #metin{min-height:0;padding:.25rem 0;overflow:auto;text-align:center;scrollbar-width:thin}
 #hikaye{font:italic 500 calc(1.62rem*var(--o,1))/1.22 Alegreya,Georgia,serif;color:#6b4015;margin-bottom:.55rem}
-#soru{font:800 calc(2.25rem*var(--o,1))/1.16 Alegreya,Georgia,serif;text-wrap:balance}
+#soru{white-space:pre-line;font:800 calc(2.25rem*var(--o,1))/1.16 Alegreya,Georgia,serif;text-wrap:balance}
 #bilgi{margin:.7rem auto 0;padding:.6rem 1.2rem .65rem;border-radius:.5rem;font-size:calc(1.55rem*var(--o,1));line-height:1.18;color:#fff;border:.16rem solid var(--koyu);animation:belir .3s;text-wrap:balance}
 @keyframes belir{from{transform:scale(.85);opacity:0}}
 #bilgi.yanlis{background:linear-gradient(180deg,#b3202f,#7c0f1d)}
@@ -125,7 +125,6 @@ button{cursor:pointer;touch-action:manipulation}
 #sayac .dolu{fill:none;stroke:#35e6cc;stroke-width:9;transform:rotate(-90deg);transform-origin:50% 50%;filter:drop-shadow(0 0 3px #35e6cc)}
 #sayac span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 4.6rem/.85 var(--hud);font-variant-numeric:lining-nums tabular-nums;color:#fff;text-shadow:0 .15rem 0 #000}
 #sayac small{font-size:1.15rem;line-height:1;color:#ffdc8a;margin-top:.45rem}
-#sayac:active{transform:scale(.96)}
 #sayac.son .dolu{stroke:#ff3d52;filter:drop-shadow(0 0 5px #ff3d52)}#sayac.son span{color:#ff8a95}
 #sayac.son{animation:nabiz .3s infinite alternate}
 @keyframes nabiz{to{transform:scale(1.1)}}
@@ -154,9 +153,13 @@ button{cursor:pointer;touch-action:manipulation}
 .kart.gir{animation:kartGir .38s backwards cubic-bezier(.2,1.3,.5,1)}
 @keyframes kartGir{from{transform:translateY(5rem);opacity:0}}
 .kivilcim{position:absolute!important;width:1.3rem;height:1.3rem;pointer-events:none;z-index:6;background:#ffe07a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-#bant{position:fixed!important;inset:34% -2rem auto;transform:rotate(-2deg);background:linear-gradient(180deg,#ff4a55,#b5101f);border-block:.45rem solid #ffd35e;box-shadow:0 0 0 .2rem var(--koyu),0 1.4rem 3rem #000;text-align:center;padding:.8rem 1rem 1.2rem;font:800 7rem/1 var(--baslik);color:#fff;text-shadow:0 .3rem 0 #5c0510;pointer-events:none;z-index:5;animation:bant .35s cubic-bezier(.2,1.5,.5,1)}
-#bant small{display:block;font:800 2.2rem/1.1 var(--hud);color:#ffe49a;text-shadow:none}
-@keyframes bant{from{transform:rotate(-2deg) scaleY(0)}}
+/* Puan */
+#puan{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:8.6rem;padding:.3rem 1.2rem .4rem;border:.2rem solid transparent;border-radius:.8rem;background:linear-gradient(180deg,#43337c,#1c123b) padding-box,var(--metal) border-box;box-shadow:0 0 0 .14rem var(--koyu),0 .5rem 1rem #000b;font:800 2.5rem/1 var(--hud);font-variant-numeric:lining-nums tabular-nums;color:#ffe49a;text-shadow:0 .12rem 0 #000}
+#puan small{font-size:1.15rem;color:#d5c8ee}
+#puan.artti{animation:artti .5s}
+@keyframes artti{40%{transform:scale(1.22);filter:brightness(1.5)}}
+.skorBuyuk{font:800 4.6rem/1 var(--hud)!important;font-variant-numeric:lining-nums tabular-nums;color:#ffe49a;margin:1rem 0 .2rem!important}
+.rekor{font-weight:800;color:#5ff5de;margin:.2rem 0 1rem!important}
 
 /* Bölüm geçişi */
 #gecis{align-items:flex-start;justify-content:center;padding:2rem 5% 2rem 46%;gap:1.3rem}
@@ -179,33 +182,7 @@ button{cursor:pointer;touch-action:manipulation}
 .sonuc p{font-size:1.75rem;margin:1.1rem 0 1.5rem;text-shadow:0 0 .7rem #000}
 #konfeti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-/* Sinema */
-#sinema{background:#000;z-index:20}
-#sinema video{width:100%;height:100%;object-fit:contain}
-#atla{position:absolute!important;top:max(1.2rem,env(safe-area-inset-top));right:max(1.2rem,env(safe-area-inset-right));font-size:1.4rem;padding:.8rem 1.6rem;background:#17122ef0;border-color:#fff}
-
-/* Panel */
-#panel{background:#120e26;overflow:auto;display:block;padding:1.5rem 2rem;z-index:10;font-size:max(15px,1.1rem)}
-#panel header{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.2rem}
-#panel h2{font:700 2.1rem var(--baslik);color:var(--altin);margin-right:auto}
-#panel input:not([type=checkbox]):not([type=file]),#panel select,#panel textarea,#pinKutu input{background:#0d0a1c;border:.13rem solid var(--cizgi);border-radius:.5rem;padding:.6rem .8rem;width:100%}
-#panel textarea{min-height:5em;resize:vertical}
-.sekmeler{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:.13rem solid var(--cizgi);margin-bottom:1.2rem}
-.sekmeler button{background:none;border:0;border-bottom:.25rem solid transparent;padding:.7rem 1.1rem;font-weight:700;color:var(--soluk)}
-.sekmeler [aria-selected=true]{border-color:var(--altin);color:#fff}
-.satir{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:.8rem 0;border-bottom:1px solid #33295c}
-.satir small{color:var(--soluk)}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:70rem}
-.form label,.ayar label{display:grid;gap:.3rem;font-weight:600}
-.form .tam{grid-column:1/-1}
-.renk{display:inline-block;width:1em;height:1em;border-radius:.25em;vertical-align:-.12em;margin-right:.4em}
-.ayar{display:grid;gap:1.3rem;max-width:44rem}
-.ayar .kutu{display:flex;gap:.7rem;align-items:center}
-.ayar input[type=checkbox]{width:1.6rem;height:1.6rem;accent-color:var(--altin)}
-.not{color:var(--soluk)}
-#pinKutu{z-index:9;background:#0d0a1ce8;align-items:center;justify-content:center}
-#pinKutu form{background:#1b1538;border:.13rem solid var(--cizgi);border-radius:1rem;padding:2rem;display:grid;gap:1rem;width:min(28rem,90vw)}
-#pinKutu input{font-size:2rem;text-align:center;letter-spacing:.5em}
+/* Bildirim */
 #bildirim{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);background:#fff;color:#1a1333;font-weight:700;padding:.8rem 1.5rem;border-radius:.7rem;z-index:30;max-width:90vw}
 
 @media (orientation:portrait){
@@ -213,11 +190,10 @@ button{cursor:pointer;touch-action:manipulation}
  #acilis{justify-content:flex-end;padding-bottom:4rem;background:linear-gradient(0deg,#0d0a1c 38%,#0d0a1c00 74%),url(../assets/hero_2d.jpg) 66% 0/auto 64% no-repeat,#0d0a1c}#kaybetti{background-position:center,66% 30%}
  #ust{flex-wrap:wrap;justify-content:space-between}#harita{order:3;flex:1 0 100%}
  #soruPanel{grid-template-columns:1fr auto;grid-template-rows:14.5rem minmax(0,1fr)}#parsomen{grid-column:1/-1;grid-row:2;padding:2.4rem 2.6rem 1.2rem}#sag{gap:.5rem}#sayac{width:9.5rem;height:9.5rem}
- #girisVideo{position:relative;right:auto;bottom:auto;margin-top:2rem;width:100%;max-width:34rem}
+ #skorlar{position:static;margin-top:1.6rem;width:100%;max-width:34rem}
  .figur{max-width:22rem}#kartlar{grid-template-columns:1fr;flex-basis:33%;gap:1rem}
  #gecis .figur.cin img{width:96%;height:auto;bottom:2%}#gecis{padding:2rem 6% 6%;justify-content:flex-end}#gecis>#gecisPortre{left:10%;width:80%;height:50%;bottom:44%}#gecis::after{background:linear-gradient(0deg,#05020e 25%,#05020e00 60%)}
  #kazandi{justify-content:flex-end;align-items:center}#kazandi::before{inset:0 0 40%;background:linear-gradient(180deg,#0d0a1c00 70%,#0d0a1c),url(../assets/umit_ogretmen.jpg) 51% 30%/cover}#kazandi .sonuc{width:auto}
- .form{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -226,14 +202,14 @@ button{cursor:pointer;touch-action:manipulation}
 
 <main id="acilis" class="ekran">
   <h1>Kayıp Şiir'in İzinde</h1>
-  <p class="alt">Gölge Cin, İnci ve Kerem'i altın lambaya hapsetti. Söz sanatlarını bilin, beş bölümü geçin, onları kütüphaneye geri getirin.</p>
+  <p class="alt">Gölge Cin, İnci ve Kerem'i altın lambaya hapsetti. Söz sanatlarını bil, turları geç, üç canın bitene kadar en yüksek skoru yap!</p>
   <div class="sira">
     <button class="dugme ana" id="basla">Macerayı Başlat</button>
 
     <button class="dugme tamEkran">Tam Ekran</button>
     <a class="dugme modlar" href="../">Mod Seç</a>
   </div>
-  <button id="girisVideo" aria-label="Tanıtım videosunu izle"><i><svg viewBox="0 0 24 24"><path d="M5 2.5v19L21.5 12z"/></svg></i><span>Tanıtım Videosunu İzle</span></button>
+  <section id="skorlar"><h2>En İyi Skorların</h2><ol></ol><p></p></section>
   <p id="imza">Hazırlayan: <b>Türkçe Öğretmeni Ümit Demir</b></p>
 </main>
 
@@ -249,6 +225,7 @@ button{cursor:pointer;touch-action:manipulation}
   <div id="hasar"></div>
   <div id="ust">
     <div id="canlar" role="img"></div>
+    <div id="puan" aria-live="off"><small>Puan</small><span>0</span></div>
     <ol id="harita"></ol>
     <div class="arac">
       <button id="sesDugme"></button>
@@ -263,79 +240,32 @@ button{cursor:pointer;touch-action:manipulation}
       <div id="metin"><p id="hikaye"></p><p id="soru"></p><p id="bilgi" aria-live="polite" hidden></p></div>
     </div>
     <div id="sag">
-      <button id="sayac" aria-label="Sayacı başlat veya durdur"><svg viewBox="0 0 120 120"><defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".25" stop-color="#f0bd4a"/><stop offset=".55" stop-color="#a8691c"/><stop offset=".78" stop-color="#e9b347"/><stop offset="1" stop-color="#7a4410"/></linearGradient><radialGradient id="yz" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#3a2a6e"/><stop offset="1" stop-color="#0f0824"/></radialGradient></defs>
+      <div id="sayac" role="img" aria-label="Hız bonusu süresi"><svg viewBox="0 0 120 120"><defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".25" stop-color="#f0bd4a"/><stop offset=".55" stop-color="#a8691c"/><stop offset=".78" stop-color="#e9b347"/><stop offset="1" stop-color="#7a4410"/></linearGradient><radialGradient id="yz" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#3a2a6e"/><stop offset="1" stop-color="#0f0824"/></radialGradient></defs>
         <path d="M52-6h16v12H52z" fill="url(#mt)" stroke="#1a0d05" stroke-width="2"/><path d="M96 9l10 10-7 7-10-10z" fill="url(#mt)" stroke="#1a0d05" stroke-width="2"/>
         <circle cx="60" cy="60" r="58" fill="url(#mt)" stroke="#1a0d05" stroke-width="2.5"/><circle cx="60" cy="60" r="49" fill="url(#yz)" stroke="#1a0d05" stroke-width="2"/>
         <circle cx="60" cy="60" r="53.5" fill="none" stroke="#5b2c06" stroke-width="4" pathLength="120" stroke-dasharray=".7 9.3" stroke-dashoffset=".35"/>
-        <circle cx="60" cy="60" r="42.5" fill="none" stroke="#0a0418" stroke-width="10"/><circle class="dolu" cx="60" cy="60" r="42.5" pathLength="100" stroke-dasharray="100"/></svg><span><i id="sn" style="font-style:normal"></i><small id="snYazi">Başlat</small></span></button>
+        <circle cx="60" cy="60" r="42.5" fill="none" stroke="#0a0418" stroke-width="10"/><circle class="dolu" cx="60" cy="60" r="42.5" pathLength="100" stroke-dasharray="100"/></svg><span><i id="sn" style="font-style:normal"></i><small id="snYazi">Bonus</small></span></div>
       <button class="dugme" id="oku"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 8.5a5 5 0 010 7"/></svg>Soruyu Oku</button>
       <button class="dugme ana" id="ileri" hidden>Devam</button>
     </div>
   </div>
   <div id="kartlar"></div>
-  <div id="bant" hidden></div>
 </section>
 
 <section id="kaybetti" class="ekran" hidden><div class="sonuc">
   <h2>Üç can da bitti!</h2>
-  <p>Gölge Cin altın lambayı kilitledi. Ama pes etmek yok: baştan başlayın, İnci ve Kerem'i kurtarın!</p>
+  <p class="skorBuyuk"></p><p class="rekor"></p>
+  <p>Gölge Cin altın lambayı kilitledi. Ama pes etmek yok: yeniden dene, skorunu yükselt!</p>
   <div class="sira"><button class="dugme ana yeniden">Yeniden Başla</button><button class="dugme menu">Ana Menü</button></div>
 </div></section>
 
 <section id="kazandi" class="ekran" hidden><canvas id="konfeti"></canvas><div class="sonuc">
-  <h2>Başardınız!</h2>
-  <p>Gölge Cin'in büyüsü bozuldu, İnci ve Kerem kütüphaneye döndü. Ümit Öğretmen sizi bekliyor: "Söz sanatlarını harika öğrenmişsiniz, tebrik ederim!"</p>
+  <h2 id="turYazi"></h2>
+  <p class="skorBuyuk"></p><p class="rekor"></p>
   <p id="kalan"></p>
-  <div class="sira"><button class="dugme ana yeniden">Yeniden Oyna</button><button class="dugme menu">Ana Menü</button></div>
+  <div class="sira"><button class="dugme ana" id="turDevam">Devam Et</button><button class="dugme menu">Ana Menü</button></div>
 </div></section>
 
-<section id="sinema" class="ekran" hidden><video playsinline controls></video><button class="dugme" id="atla">Videoyu Atla</button></section>
-
-<section id="pinKutu" class="ekran" hidden><form>
-  <label for="pin"><b>Öğretmen PIN kodu</b></label>
-  <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
-  <p id="pinHata" class="not" aria-live="polite"></p>
-  <div class="sira"><button class="dugme ana" style="font-size:1.2rem">Giriş</button><button type="button" class="dugme" id="pinIptal">Vazgeç</button></div>
-</form></section>
-
-<section id="panel" class="ekran" hidden>
-  <header><h2>Öğretmen Paneli</h2><button class="dugme" id="panelKapat">Paneli Kapat</button></header>
-  <div class="sekmeler" role="tablist">
-    <button role="tab" data-s="sorular">Sorular</button><button role="tab" data-s="duzenle">Soru Ekle / Düzenle</button><button role="tab" data-s="ayarlar">Video ve Ayarlar</button>
-  </div>
-  <div id="s-sorular">
-    <div class="sira">
-      <select id="suz" aria-label="Bölüme göre filtrele" style="width:auto"></select>
-      <button class="dugme kucuk" id="disa">JSON Dışa Aktar</button>
-      <button class="dugme kucuk" id="ice">JSON İçe Aktar</button><input type="file" id="iceDosya" accept=".json,application/json" hidden>
-      <button class="dugme kucuk tehlike" id="varsayilan">Varsayılan 17 Soruya Dön</button>
-    </div>
-    <div id="liste"></div>
-  </div>
-  <form id="s-duzenle" class="form" hidden>
-    <p class="tam not" id="formBaslik"></p>
-    <label>Bölüm<select name="level"></select></label>
-    <label>Konuşan karakter<select name="avatar"><option value="cin">Gölge Cin</option><option value="defne">İnci</option><option value="kerem">Kerem</option></select></label>
-    <label class="tam">Hikâye metni<textarea name="story"></textarea></label>
-    <label class="tam">Soru metni<textarea name="question" required></textarea></label>
-    <label><span><i class="renk" style="background:var(--k)"></i>A (Kırmızı)</span><input name="o0" required></label>
-    <label><span><i class="renk" style="background:var(--m)"></i>B (Mavi)</span><input name="o1" required></label>
-    <label><span><i class="renk" style="background:var(--y)"></i>C (Yeşil)</span><input name="o2" required></label>
-    <label><span><i class="renk" style="background:var(--s)"></i>D (Sarı)</span><input name="o3" required></label>
-    <label>Doğru renk<select name="correctIndex"><option value="0">Kırmızı (A)</option><option value="1">Mavi (B)</option><option value="2">Yeşil (C)</option><option value="3">Sarı (D)</option></select></label>
-    <label>İpucu<input name="hint"></label>
-    <label class="tam">Doğru cevap açıklaması<textarea name="explanation"></textarea></label>
-    <div class="tam sira"><button class="dugme ana" style="font-size:1.2rem">Kaydet</button><button type="button" class="dugme" id="formYeni">Formu Temizle</button></div>
-  </form>
-  <div id="s-ayarlar" class="ayar" hidden>
-    <label>Sayaç süresi: 5-60 saniye<input type="number" id="ayarSure" min="5" max="60"></label>
-    <label class="kutu"><input type="checkbox" id="ayarGiris"> Macera başlarken tanıtım videosunu otomatik oynat (ana ekranda izlendiyse tekrarlanmaz)</label>
-    <label>Panel PIN kodu: 4-8 rakam<input id="ayarPin" inputmode="numeric" maxlength="8" autocomplete="off"></label>
-    <div><button class="dugme ana" id="ayarKaydet" style="font-size:1.2rem">Ayarları Kaydet</button></div>
-    <div><b>Video testi</b><p class="not">Seçtiğiniz MP4 yalnızca oyun kapanana kadar kullanılır. Kalıcı olması için dosyayı assets klasörüne koyun.</p></div>
-    <div id="videoTest"></div>
-  </div>
-</section>
 <div id="bildirim" role="status" hidden></div>
 
 <script>
@@ -349,54 +279,105 @@ const BOLUMLER = [
  {ad:'Büyük Final Kalesi', metin:'FINAL BOSS! Beş zor soru, dört söz sanatı bir arada. Son kilidi açan kurtulur.', yuz:'cin'}
 ];
 const RENK = ['Kırmızı','Mavi','Yeşil','Sarı'], HARF = ['A','B','C','D'];
-const q=(level,avatar,story,question,options,correctIndex,explanation,hint)=>({level,avatar,story,question,hint,options,correctIndex,explanation});
-const VARSAYILAN = [
-q(1,'cin',`Gölge Cin, İnci ve Kerem'i taş köprünün başına bıraktı: "Bu köprüden yalnızca benzetme gücünü bilenler geçebilir!"`,`Köprüden geçmek için benzetme (teşbih) içeren kartı kaldırın:`,[`Rüzgâr camlara vurup öfkeyle ağladı.`,`Aslan gibi cesur çocuklar köprüye yürüdü.`,`Güneş bize bakıp "Günaydın!" dedi.`,`Bu çanta o kadar ağır ki dünyayı içine koymuşsunuz.`],1,`Çocuklar cesurluk yönüyle aslana benzetilmiştir.`,`Bir varlığın, ortak bir özelliği yüzünden başka bir varlığa benzetildiği cümleyi arayın.`),
-q(1,'kerem',`Kerem el fenerini köprünün ortasındaki eski taş tabelaya tuttu.`,`Hangi cümlede benzetme sanatı vardır?`,[`Kar taneleri pamuk gibi sessizce toprağa kondu.`,`Yağmur damlaları sevinçten dans ederek düştü.`,`O kadar çok ağladım ki gözlerimden seller aktı.`,`Kerem kütüphanedeki kitapları sıraya dizdi.`],0,`Kar taneleri yumuşaklık yönüyle pamuğa benzetilmiştir.`,`"Gibi" ve "kadar" sözcükleri çoğu zaman benzetmenin habercisidir.`),
-q(1,'defne',`Köprünün son taşı parladı! Bu soruyu bilirseniz Fısıldayan Orman'ın kapısı açılacak.`,`"Yanakları elma gibi kıpkırmızı olmuştu." cümlesiyle aynı sanatı taşıyan cümle hangisidir?`,[`Yaşlı çınar ağacı derin bir iç çekti.`,`Minik kuş "Beni unutmayın!" diye öttü.`,`Dişleri inci gibi bembeyaz parlıyordu.`,`Çocuğun sesi bütün şehri titretti.`],2,`Dişler parlaklık ve beyazlık yönüyle inciye benzetilmiştir.`,`Önce verilen cümledeki sanatı bulun: Yanaklar neye benzetilmiş? Aynısını arayın.`),
-q(2,'cin',`Gölge Cin yukarıdan seslendi: "Doğaya insan özelliği katan patikayı bulamazsanız burada kalırsınız!"`,`Hangi renkli patika kişileştirme (teşhis) içerir?`,[`Buz gibi su içince boğazım üşüdü.`,`Minik kedi "Sütümü ver!" diye miyavladı.`,`Yorgun güneş dağların ardından hüzünle el salladı.`,`Çantamı açınca içinden bir dünya kitap çıktı.`],2,`Yorgunluk, hüzün ve el sallama insana ait özelliklerdir.`,`Konuşmayan ama insan gibi hisseden veya davranan bir varlık arayın.`),
-q(2,'defne',`İnci bir tuzak fark etti: Bu kez konuşan değil, yalnızca insan gibi davranan bir varlık arıyoruz!`,`Konuşma içermeyen, yalnızca kişileştirme olan cümle hangisidir?`,[`İnci sabah sıcak çorbasını içti.`,`Kelebek, "Beni sakın yakalama!" dedi.`,`Deniz ayna gibi dümdüz ve parlaktı.`,`Kır çiçekleri baharın gelişine neşeyle gülümsüyordu.`],3,`Çiçeklere gülümseme özelliği verilmiş, konuşturulmamıştır.`,`Tırnak içinde söz varsa o konuşturmadır; onu eleyin.`),
-q(2,'kerem',`Ormanın çıkış kapısındasınız! Doğru kartı kaldırıp Konuşan Vadiler'e geçin.`,`Hangisinde doğadaki bir varlığa insan özelliği verilmiştir?`,[`Yalnız kalan sokak lambası sessizce ağlıyordu.`,`Korkudan kalbim kuş gibi çarpıyordu.`,`Bir of çeksem karşıki dağlar yıkılır.`,`Öğrenciler bahçede sıraya girip bekledi.`],0,`Sokak lambasına ağlama ve yalnızlık özelliği verilmiştir.`,`Hangi cümlede insan olmayan bir varlık, insana özgü bir duygu yaşıyor?`),
-q(3,'defne',`Kerem uyardı: "Dikkat İnci, Gölge Cin kişileştirme ile konuşturmayı karıştırmamızı istiyor!"`,`Hangi cümlede konuşturma (intak) sanatı vardır?`,[`Yaşlı çınar ağacı derin bir iç çekti.`,`Elma seslendi: "Beni erken koparma!"`,`Gökyüzü mavi bir çarşaf gibiydi.`,`Öyle sıcak ki taşlar bile eriyecek.`],1,`Elma doğrudan konuşturulmuştur.`,`Konuşturmada insan dışındaki varlık gerçekten söz söyler.`),
-q(3,'cin',`Vadideki bilge bekçi ikinci bilmeceyi sordu. Gerçekten konuşan canlıyı bulabilir misiniz?`,`Hangisi gerçek bir konuşturma örneğidir?`,[`Ağaçlar rüzgârla birbirine dert yanıyordu.`,`Kerem bir anda fenerini kapatıp sustu.`,`Karınca, "Kışlık hazırlığını yazdan yap," dedi.`,`Gök gürleyince sanki yer yerinden oynadı.`],2,`Karıncanın söylediği söz doğrudan aktarılmıştır.`,`Söylenen sözün kendisini cümlede görebiliyor musunuz?`),
-q(3,'defne',`Vadi kapısı açılmak üzere! Son konuşturma şifresini sınıfça seçin.`,`Vadi kapısını açacak konuşturma cümlesini seçin:`,[`Defterim bana "Beni düzenli kullan," diye fısıldadı.`,`Kalem kutusu masanın köşesinde uyukluyordu.`,`Çocuk ceylan gibi hızla koşup uzaklaştı.`,`Bin yıl uyusam yine de uykum açılmaz.`],0,`İnsan dışı bir varlık olan defter konuşturulmuştur.`,`Uyuklamak bir davranıştır, söz söylemek değildir. Söz söyleyen eşyayı bulun.`),
-q(4,'kerem',`Kocaman bir dev bekçi yolu kapattı! İnci bağırdı: "Onu durdurmak için abartma gücünü kullanmalıyız!"`,`Hangi cümlede abartma (mübalağa) vardır?`,[`Gözyaşları koskoca bir denize dönüştü.`,`Yanakları elma gibi kıpkırmızı olmuştu.`,`Okul zili "Hadi teneffüse!" diye bağırdı.`,`İnci çantasını alıp durağa yürüdü.`],0,`Gözyaşının koskoca bir denize dönüşmesi aşırı büyütmedir.`,`Gerçekte olamayacak kadar büyütülmüş bir durum arayın.`),
-q(4,'cin',`Gölge Cin zirvede dev bir kar fırtınası çıkardı! Fırtınayı dağıtacak parolayı seçin.`,`Fırtınayı durduracak abartma cümlesi hangisidir?`,[`Bulutlar neşeyle gökyüzünde koşuşturdu.`,`Öğrenciler derste dikkatle not tuttu.`,`Saçları altın gibi parlıyordu.`,`Bir ah çeksem karşıki dağlar yıkılır.`],3,`Bir iç çekişle dağların yıkılması abartmadır.`,`Küçücük bir hareketin inanılmaz büyük bir sonucu olduğu cümleyi bulun.`),
-q(4,'kerem',`Devler Dağı'nın son adımı! Bu soruyu geçerseniz Büyük Final Kalesi'ne ulaşacaksınız!`,`Hangisinde bir durum olduğundan çok büyük gösterilmiştir?`,[`Rüzgâr bize şarkılar mırıldandı.`,`Karnım öyle acıktı ki bütün fırını yerim!`,`Kedi, "Bana süt getir!" dedi.`,`Kutu içi boş olduğu için hafifti.`],1,`Bütün fırını yemek abartılı bir anlatımdır.`,`"Bunu gerçekten yapabilir mi?" diye sorun. Cevap hayırsa abartma olabilir.`),
-q(5,'cin',`Gölge Cin tahtından kükredi: "Aynı cümlede birden fazla sanatı görebilecek misiniz?"`,`"Dağ kadar büyük çantam bana 'Artık beni taşıma!' diye ofladı." cümlesinde hangi söz sanatları bir arada vardır?`,[`Benzetme ve Kişileştirme (konuşma yok)`,`Sadece Benzetme ve Abartma`,`Benzetme, Abartma ve Konuşturma`,`Sadece Abartma`],2,`"Dağ kadar büyük" (benzetme + abartma), "Artık beni taşıma!" (konuşturma).`,`Cümleyi iki parçaya ayırın: "Dağ kadar büyük" ve tırnak içindeki söz.`),
-q(5,'cin',`Gölge Cin ince bir tuzak kurdu. Konuşturma ile kişileştirmeyi ayırın!`,`Hangi cümlede konuşturma OLMADAN yalnızca kişileştirme yapılmıştır?`,[`Yorulmuş deniz, kıyıya sessizce yaslanıp iç geçirdi.`,`Papatya, "Güneşin doğuşunu özledim," diye fısıldadı.`,`Rüzgâr "Yeter artık!" diyerek kapıyı çarptı.`,`Aslan gibi kükreyen çocuk tüm sınıfı güldürdü.`],0,`Deniz yorulmuş ve iç geçirmiş ancak konuşturulmamıştır.`,`Önce tırnak içinde söz geçen kartları eleyin.`),
-q(5,'defne',`Kalenin üçüncü mührü alev alev yanıyor. İnci ve Kerem dikkatle cümleyi okuyor!`,`"Gözlerindeki ateş dünyayı yakacak kadar güçlüydü." cümlesinde hangi iki sanat öne çıkar?`,[`Konuşturma ve Kişileştirme`,`Benzetme ve Abartma`,`Sadece Kişileştirme`,`Sadece Konuşturma`],1,`"Dünyayı yakacak" abartma; "kadar" ile karşılaştırmalı benzetme kurulmuştur.`,`Bu cümlede konuşan biri var mı? Bir bakış dünyayı gerçekten yakabilir mi?`),
-q(5,'cin',`Gölge Cin şaşkın, sadece iki kilit kaldı! Farklı olan sanatı yakalayın.`,`Hangi cümlede diğer üçünden FARKLI bir söz sanatı kullanılmıştır?`,[`Pamuk gibi yumuşak bulutlar geçti.`,`Güneş altın bir tepsi gibi parlıyordu.`,`Çocuk tilki kadar kurnaz davrandı.`,`Ağaçlar rüzgârla küs olup yapraklarını döktü.`],3,`A, B ve C benzetmedir; D seçeneği ise kişileştirmedir.`,`"Gibi" ve "kadar" ile kurulan cümleleri işaretleyin. Geriye hangisi kalıyor?`),
-q(5,'defne',`İnci ve Kerem el ele verdi. Bu soruyu bilirseniz Ümit Öğretmen'in yanına, kütüphaneye dönecekler!`,`"Dev gibi dalgalar gökyüzüne ulaştı ve gemiye 'Hoş geldin!' diye seslendi." cümlesinde aşağıdakilerden hangisi YOKTUR?`,[`Benzetme (Teşbih)`,`Abartma (Mübalağa)`,`Konuşturma (İntak)`,`Söz sanatı içermeyen düz anlatım`],3,`Cümlede benzetme, abartma ve konuşturma bir aradadır; düz anlatım yoktur.`,`"Dev gibi", "gökyüzüne ulaştı" ve "Hoş geldin!" sözlerinin her birinde hangi sanat var?`)
+// Hikâye bölümdeki sıraya bağlıdır; soru, o bölümün havuzundan rastgele gelir. Bölümde sorulan soru sayısı = hikâye sayısı.
+const HIKAYE = {
+ 1:[['cin',`Gölge Cin, İnci ve Kerem'i taş köprünün başına bıraktı: "Bu köprüden yalnızca benzetme gücünü bilenler geçebilir!"`],
+    ['kerem',`Kerem el fenerini köprünün ortasındaki eski taş tabelaya tuttu.`],
+    ['defne',`Köprünün son taşı parladı! Bu soruyu bilirseniz Fısıldayan Orman'ın kapısı açılacak.`]],
+ 2:[['cin',`Gölge Cin yukarıdan seslendi: "Doğaya insan özelliği katan sanatı bilmeden bu ormandan çıkamazsınız!"`],
+    ['defne',`İnci bir tuzak fark etti: Bu kez konuşan değil, yalnızca insan gibi davranan bir varlık arıyoruz!`],
+    ['kerem',`Ormanın çıkış kapısındasınız! Doğru kartı seçip Konuşan Vadiler'e geçin.`]],
+ 3:[['defne',`Kerem uyardı: "Dikkat İnci, Gölge Cin kişileştirme ile konuşturmayı karıştırmamızı istiyor!"`],
+    ['cin',`Vadideki bilge bekçi ikinci bilmeceyi sordu. Gerçekten konuşan canlıyı bulabilir misiniz?`],
+    ['defne',`Vadi kapısı açılmak üzere! Son konuşturma şifresini bulun.`]],
+ 4:[['kerem',`Kocaman bir dev bekçi yolu kapattı! İnci bağırdı: "Onu durdurmak için abartma gücünü kullanmalıyız!"`],
+    ['cin',`Gölge Cin zirvede dev bir kar fırtınası çıkardı! Fırtınayı dağıtacak parolayı seçin.`],
+    ['kerem',`Devler Dağı'nın son adımı! Bu soruyu geçerseniz Büyük Final Kalesi'ne ulaşacaksınız!`]],
+ 5:[['cin',`Gölge Cin tahtından seslendi: "Bakalım bütün söz sanatlarını birbirinden ayırabilecek misiniz?"`],
+    ['cin',`Gölge Cin ince bir tuzak kurdu. Şıkları dikkatle okuyun!`],
+    ['defne',`Kalenin üçüncü mührü alev alev yanıyor. İnci ve Kerem dikkatle cümleyi okuyor!`],
+    ['cin',`Gölge Cin şaşkın, sadece iki kilit kaldı! Bu kilidi de açın.`],
+    ['defne',`İnci ve Kerem el ele verdi. Bu soruyu bilirseniz Ümit Öğretmen'in yanına, kütüphaneye dönecekler!`]]
+};
+const q=(level,question,options,correctIndex,explanation,hint)=>({level,question,hint,options,correctIndex,explanation});
+const ad=(...a)=>({...q(5,...a),ad:true});
+const HAVUZ = [
+q(1,`Köprüden geçmek için benzetme (teşbih) içeren kartı seçin:`,[`Rüzgâr camlara vurup öfkeyle ağladı.`,`Aslan gibi cesur çocuklar köprüye yürüdü.`,`Güneş bize bakıp "Günaydın!" dedi.`,`Bu çanta o kadar ağır ki dünyayı içine koymuşsunuz.`],1,`Çocuklar cesurluk yönüyle aslana benzetilmiştir.`,`Bir varlığın, ortak bir özelliği yüzünden başka bir varlığa benzetildiği cümleyi arayın.`),
+q(1,`Hangi cümlede benzetme sanatı vardır?`,[`Kar taneleri pamuk gibi sessizce toprağa kondu.`,`Yağmur damlaları sevinçten dans ederek düştü.`,`O kadar çok ağladım ki gözlerimden seller aktı.`,`Kerem kütüphanedeki kitapları sıraya dizdi.`],0,`Kar taneleri yumuşaklık yönüyle pamuğa benzetilmiştir.`,`"Gibi" ve "kadar" sözcükleri çoğu zaman benzetmenin habercisidir.`),
+q(1,`"Yanakları elma gibi kıpkırmızı olmuştu." cümlesiyle aynı sanatı taşıyan cümle hangisidir?`,[`Yaşlı çınar ağacı derin bir iç çekti.`,`Minik kuş "Beni unutmayın!" diye öttü.`,`Dişleri inci gibi bembeyaz parlıyordu.`,`Çocuğun sesi bütün şehri titretti.`],2,`Dişler parlaklık ve beyazlık yönüyle inciye benzetilmiştir.`,`Önce verilen cümledeki sanatı bulun: Yanaklar neye benzetilmiş? Aynısını arayın.`),
+q(2,`Hangi cümlede konuşma olmadan kişileştirme (teşhis) yapılmıştır?`,[`Buz gibi su içince boğazım üşüdü.`,`Minik kedi "Sütümü ver!" diye miyavladı.`,`Yorgun güneş dağların ardından hüzünle el salladı.`,`Çantamı açınca içinden bir dünya kitap çıktı.`],2,`Yorgunluk, hüzün ve el sallama insana ait özelliklerdir.`,`Konuşmayan ama insan gibi hisseden veya davranan bir varlık arayın.`),
+q(2,`Konuşma içermeyen, yalnızca kişileştirme olan cümle hangisidir?`,[`İnci sabah sıcak çorbasını içti.`,`Kelebek, "Beni sakın yakalama!" dedi.`,`Deniz ayna gibi dümdüz ve parlaktı.`,`Kır çiçekleri baharın gelişine neşeyle gülümsüyordu.`],3,`Çiçeklere gülümseme özelliği verilmiş, konuşturulmamıştır.`,`Tırnak içinde söz varsa o konuşturmadır; onu eleyin.`),
+q(2,`Hangisinde doğadaki bir varlığa insan özelliği verilmiştir?`,[`Yalnız kalan sokak lambası sessizce ağlıyordu.`,`Korkudan kalbim kuş gibi çarpıyordu.`,`Bir of çeksem karşıki dağlar yıkılır.`,`Öğrenciler bahçede sıraya girip bekledi.`],0,`Sokak lambasına ağlama ve yalnızlık özelliği verilmiştir.`,`Hangi cümlede insan olmayan bir varlık, insana özgü bir duygu yaşıyor?`),
+q(3,`Hangi cümlede konuşturma (intak) sanatı vardır?`,[`Yaşlı çınar ağacı derin bir iç çekti.`,`Elma seslendi: "Beni erken koparma!"`,`Gökyüzü mavi bir çarşaf gibiydi.`,`Öyle sıcak ki taşlar bile eriyecek.`],1,`Elma doğrudan konuşturulmuştur.`,`Konuşturmada insan dışındaki varlık gerçekten söz söyler.`),
+q(3,`Hangisi gerçek bir konuşturma örneğidir?`,[`Ağaçlar rüzgârla birbirine dert yanıyordu.`,`Kerem bir anda fenerini kapatıp sustu.`,`Karınca, "Kışlık hazırlığını yazdan yap," dedi.`,`Gök gürleyince sanki yer yerinden oynadı.`],2,`Karıncanın söylediği söz doğrudan aktarılmıştır.`,`Söylenen sözün kendisini cümlede görebiliyor musunuz?`),
+q(3,`Vadi kapısını açacak konuşturma cümlesini seçin:`,[`Defterim bana "Beni düzenli kullan," diye fısıldadı.`,`Kalem kutusu masanın köşesinde uyukluyordu.`,`Çocuk ceylan gibi hızla koşup uzaklaştı.`,`Bin yıl uyusam yine de uykum açılmaz.`],0,`İnsan dışı bir varlık olan defter konuşturulmuştur.`,`Uyuklamak bir davranıştır, söz söylemek değildir. Söz söyleyen eşyayı bulun.`),
+q(4,`Hangi cümlede abartma (mübalağa) vardır?`,[`Gözyaşları koskoca bir denize dönüştü.`,`Yanakları elma gibi kıpkırmızı olmuştu.`,`Okul zili "Hadi teneffüse!" diye bağırdı.`,`İnci çantasını alıp durağa yürüdü.`],0,`Gözyaşının koskoca bir denize dönüşmesi aşırı büyütmedir.`,`Gerçekte olamayacak kadar büyütülmüş bir durum arayın.`),
+q(4,`Fırtınayı durduracak abartma cümlesi hangisidir?`,[`Bulutlar neşeyle gökyüzünde koşuşturdu.`,`Öğrenciler derste dikkatle not tuttu.`,`Saçları altın gibi parlıyordu.`,`Bir ah çeksem karşıki dağlar yıkılır.`],3,`Bir iç çekişle dağların yıkılması abartmadır.`,`Küçücük bir hareketin inanılmaz büyük bir sonucu olduğu cümleyi bulun.`),
+q(4,`Hangisinde bir durum olduğundan çok büyük gösterilmiştir?`,[`Rüzgâr bize şarkılar mırıldandı.`,`Karnım öyle acıktı ki bütün fırını yerim!`,`Kedi, "Bana süt getir!" dedi.`,`Kutu içi boş olduğu için hafifti.`],1,`Bütün fırını yemek abartılı bir anlatımdır.`,`"Bunu gerçekten yapabilir mi?" diye sorun. Cevap hayırsa abartma olabilir.`),
+q(5,`"Dağ kadar büyük çantam bana 'Artık beni taşıma!' diye ofladı." cümlesinde hangi söz sanatları bir arada vardır?`,[`Benzetme ve Kişileştirme (konuşma yok)`,`Sadece Benzetme ve Abartma`,`Benzetme, Abartma ve Konuşturma`,`Sadece Abartma`],2,`"Dağ kadar büyük" (benzetme + abartma), "Artık beni taşıma!" (konuşturma).`,`Cümleyi iki parçaya ayırın: "Dağ kadar büyük" ve tırnak içindeki söz.`),
+q(5,`Hangi cümlede konuşturma OLMADAN yalnızca kişileştirme yapılmıştır?`,[`Yorulmuş deniz, kıyıya sessizce yaslanıp iç geçirdi.`,`Papatya, "Güneşin doğuşunu özledim," diye fısıldadı.`,`Rüzgâr "Yeter artık!" diyerek kapıyı çarptı.`,`Aslan gibi kükreyen çocuk tüm sınıfı güldürdü.`],0,`Deniz yorulmuş ve iç geçirmiş ancak konuşturulmamıştır.`,`Önce tırnak içinde söz geçen kartları eleyin.`),
+q(5,`"Gözlerindeki ateş dünyayı yakacak kadar güçlüydü." cümlesinde hangi iki sanat öne çıkar?`,[`Konuşturma ve Kişileştirme`,`Benzetme ve Abartma`,`Sadece Kişileştirme`,`Sadece Konuşturma`],1,`"Dünyayı yakacak" abartma; "kadar" ile karşılaştırmalı benzetme kurulmuştur.`,`Bu cümlede konuşan biri var mı? Bir bakış dünyayı gerçekten yakabilir mi?`),
+q(5,`Hangi cümlede diğer üçünden FARKLI bir söz sanatı kullanılmıştır?`,[`Pamuk gibi yumuşak bulutlar geçti.`,`Güneş altın bir tepsi gibi parlıyordu.`,`Çocuk tilki kadar kurnaz davrandı.`,`Ağaçlar rüzgârla küs olup yapraklarını döktü.`],3,`Ağaçların küsmesi kişileştirmedir; diğer üç cümle benzetmedir.`,`"Gibi" ve "kadar" ile kurulan cümleleri işaretleyin. Geriye hangisi kalıyor?`),
+q(5,`"Dev gibi dalgalar gökyüzüne ulaştı ve gemiye 'Hoş geldin!' diye seslendi." cümlesinde aşağıdakilerden hangisi YOKTUR?`,[`Benzetme (Teşbih)`,`Abartma (Mübalağa)`,`Konuşturma (İntak)`,`Söz sanatı içermeyen düz anlatım`],3,`Cümlede benzetme, abartma ve konuşturma bir aradadır; düz anlatım yoktur.`,`"Dev gibi", "gökyüzüne ulaştı" ve "Hoş geldin!" sözlerinin her birinde hangi sanat var?`),
+q(1,`Hangi cümlede benzetme sanatı vardır?`,[`Rüzgâr, yaprakları neşeyle dans ettiriyordu.`,`Bahçedeki göl, mavi bir ayna gibi parlıyordu.`,`Kardeşim dün akşam bütün ödevini bitirdi.`,`Çantam ağırlaştığı için omzumu ağrıttı.`],1,`Göl, parlaklık yönünden mavi bir aynaya benzetilmiştir.`,`Bir varlığın başka bir varlıkla ortak yönünü ara.`),
+q(1,`“Yeni bisikletim ok gibi hızla ilerledi.” cümlesiyle aynı sanatı taşıyan cümle hangisidir?`,[`Eski masa, yorgunluktan hafifçe gıcırdadı.`,`Bugün derste çarpım tablosunu tekrar ettik.`,`Minik kedi, yün yumağı gibi yuvarlanıyordu.`,`Çiçek, “Beni sulamayı unutma.” dedi.`],2,`Örnekte bisiklet oka, doğru şıkta ise kedi yün yumağına benzetilmiştir.`,`İki varlığı ortak bir hareketle birbirine bağlayan cümleyi bul.`),
+q(1,`Hangi cümlede “gibi” kullanılmadan bir benzetme yapılmıştır?`,[`Yağmur bütün gece okul bahçesine yağdı.`,`Küçük kardeşim evde yaramaz bir sincaptır.`,`Kütüphanedeki kitaplar sessizce dinleniyordu.`,`Oyun oynarken topu yanlışlıkla uzağa attım.`],1,`Kardeş, hareketlilik yönünden bir sincaba benzetilmiştir.`,`Bir insan doğrudan başka bir varlığın adıyla anılmış olabilir.`),
+q(1,`Hangi seçenekte benzetme sanatı YOKTUR?`,[`Sıcak çay, soğuk havada ateş gibi içimizi ısıttı.`,`Yol boyunca uzanan tarlalar altın gibi sararmıştı.`,`Buz tutan sokak, kaygan bir cam kadar parlaktı.`,`Sınıfımızın penceresinden yemyeşil park görünür.`],3,`Parkın pencereden görünmesi düz anlatımdır; benzetme içermez.`,`Sadece olan durumu düz biçimde anlatan cümleyi seç.`),
+q(1,`“Köpeğimizin tüyleri ipek kadar yumuşaktı.” cümlesinde tüyler neye benzetilmiştir?`,[`Köpeğe`,`İpeğe`,`Tüylere`,`Yumuşaklığa`],1,`Köpeğin tüyleri, yumuşaklık yönünden ipeğe benzetilmiştir.`,`Köpeğin tüyleri hangi yumuşak maddeye benzetiliyor?`),
+q(1,`Hangi cümledeki benzetme, hız yönünden kurulmuştur?`,[`Pencere, soğuk rüzgârda hafifçe titredi.`,`Defterimdeki yazılar çok düzenli.`,`Yarışçı, bitiş çizgisini şimşek gibi geçti.`,`Akşam yemeğinde mercimek çorbası vardı.`],2,`Yarışçı, hızlı olma özelliği yüzünden şimşeğe benzetilmiştir.`,`Çabuk gerçekleşen bir doğa olayına benzetilen durumu bul.`),
+q(2,`Hangi cümlede konuşma olmadan kişileştirme sanatı vardır?`,[`Yüzü güneşten kızardığı için gölgeye geçti.`,`Yaşlı çınar ağacı, çocukları sevgiyle kucakladı.`,`Defterim çantamın içinde olduğu için ıslanmadı.`,`Okul bahçesindeki çimlerin boyu oldukça uzadı.`],1,`Sevgiyle kucaklamak insana özgüdür; ağaca verilerek kişileştirilmiştir.`,`İnsanlara özgü bir duygu ya da davranışı ağaçta ara.`),
+q(2,`“Kış gelince evin bacası soğuktan üşüdü.” cümlesiyle aynı sanatı taşıyan cümle hangisidir?`,[`Sınıfımızdaki sıralar mavi renge boyandı.`,`Kardeşimle birlikte resim defterimi açtık.`,`Eski saat, duvarda uykuya daldı.`,`Yarın sabah erken kalkıp yürüyüş yapacağız.`],2,`Örnekte baca üşümüş, doğru şıkta ise saat uykuya dalmıştır.`,`Bir eşyanın insan gibi uyumasını ya da hissetmesini ara.`),
+q(2,`Hangi cümlede bir hayvana konuşma olmadan insan özelliği verilmiştir?`,[`Kedi, bahçedeki yüksek duvara zıpladı.`,`Kedi, sahibinin gecikmesine çok kırıldı.`,`Kedi, sütünü içince mindere uzandı.`,`Kedi, topun peşinden hızlıca koştu.`],1,`Birine kırılmak insana özgü bir duygudur; kedi kişileştirilmiştir.`,`Kediye özgü olmayan duygusal bir tepkiyi seç.`),
+q(2,`Hangi seçenekte kişileştirme sanatı YOKTUR?`,[`Kızgın dalgalar sahildeki kayalara vurdu.`,`Meraklı papatya, güneşe doğru gülümsedi.`,`Yalnız masa, sınıfın köşesinde bekliyordu.`,`Karanlık çökünce sokak lambaları yandı.`],3,`Lambaların yanması olağan bir durumdur; kişileştirme yoktur.`,`İnsan duygusu veya davranışı olmayan düz cümleyi bul.`),
+q(2,`Hangi cümlede bir eşya konuşma olmadan kişileştirilmiştir?`,[`Kalemim masanın üzerinden halıya düştü.`,`Kalemim mavi mürekkeple çok güzel yazıyor.`,`Kalemimi okul çantamın ön gözüne koydum.`,`Kalemim zor soruyu görünce inatçılık etti.`],3,`İnatçılık etmek insana özgüdür; kaleme verilerek kişileştirilmiştir.`,`Bir eşyanın insan gibi tavır takındığı cümleyi bul.`),
+q(3,`Hangi cümlede konuşturma sanatı vardır?`,[`Çiçek, sabah erkenden yapraklarını açtı.`,`Çiçek, “Güneşi görünce çok mutlu oldum.” dedi.`,`Çiçek, güneşin sıcaklığını hissedip sevindi.`,`Çiçek, bahçedeki en renkli varlık gibiydi.`],1,`Çiçek insan gibi konuşturulmuş ve sözü tırnak içinde verilmiştir.`,`İnsan dışı bir varlığın tırnak içindeki sözüne bak.`),
+q(3,`Rüzgâr, “Pencereyi kapat, üşürsün!” dedi. Bu cümleyle aynı sanatı taşıyan hangisidir?`,[`Rüzgâr, yaprakları bahçenin köşesine topladı.`,`Kaplumbağa, “Acele etmeye gerek yok.” dedi.`,`Kaplumbağa, evini sırtında taşıyan bir gezgindir.`,`Rüzgâr, bütün gece pencereleri sertçe salladı.`],1,`Hem örnekte hem doğru şıkta insan dışı bir varlık konuşturulmuştur.`,`Bir varlığın doğrudan kendi sözünü söylediği cümleyi bul.`),
+q(3,`Hangi cümlede konuşturma sanatı YOKTUR?`,[`Sincap, “Bu cevizler kışa yeter.” dedi.`,`Bulut, “Yağmur yağdırmaya hazırım.” dedi.`,`Saat, “Haydi, okula geç kalıyorsun!” dedi.`,`Öğretmenimiz, “Defterlerinizi açın.” dedi.`],3,`Öğretmen insandır; konuşması konuşturma sanatı sayılmaz.`,`Gerçekte konuşabilen bir insanın söylediği cümleyi seç.`),
+q(3,`Konuşturma sanatının bulunduğu cümle hangisidir?`,[`Papatya, arı gelince sevinçle yaprağını salladı.`,`Papatya, güneşli tarlada hızla büyümeye başladı.`,`Papatya, arıya “Biraz daha kal!” diye seslendi.`,`Papatya, bembeyaz bir yıldız gibi parıldıyordu.`],2,`Papatyanın arıya söz söylemesi konuşturma sanatıdır.`,`Bir çiçeğin kurduğu cümleyi tırnak içinde ara.`),
+q(3,`Kelebek, “Kanatlarım rengârenk!” diye övündü. Bu cümlede konuşturulan varlık hangisidir?`,[`Kanat`,`Kelebek`,`Renk`,`Çiçek`],1,`“Kanatlarım rengârenk!” sözünü söyleyen varlık kelebektir.`,`Tırnak içindeki sözü kimin söylediğine bak.`),
+q(3,`Hangi seçenekte bir eşya konuşturulmuştur?`,[`Çalar saat, her sabah saat yedide çalmaya başlar.`,`Çalar saat, komodinin üzerinde sessizce durdu.`,`Çalar saatin sesi odaya neşe veriyordu.`,`Çalar saat, “Uyanma vakti geldi!” diye bağırdı.`],3,`Çalar saat tırnak içinde konuşturularak intak sanatı yapılmıştır.`,`Cansız bir varlığın söz söylediği cümleyi seç.`),
+// Sanatın adını soranlar: bölüm adı cevabı ele vermesin diye finalde, oyun başına en çok 2 tane gelir.
+ad(`Bir varlığın ortak yön yüzünden başka bir varlığa benzetildiği sanat hangisidir?`,[`Kişileştirme`,`Konuşturma`,`Benzetme`,`Abartma`],2,`Ortak bir özellik üzerinden benzerlik kurma sanatına benzetme denir.`,`İki farklı varlık arasında benzerlik kurulur.`),
+ad(`“Babamın sesi gür bir davul kadar güçlüydü.” cümlesinde hangi söz sanatı vardır?`,[`Düz anlatım`,`Benzetme`,`Kişileştirme`,`Konuşturma`],1,`Babanın sesi, güçlü olma yönünden gür bir davula benzetilmiştir.`,`Sesin gücünün neyle kıyaslandığına dikkat et.`),
+ad(`“Gökyüzünde gezen uçurtma bir kuş gibiydi,\nSüzülüp usulca maviye erişti.” dizelerinde hangi sanat vardır?`,[`Konuşturma`,`Abartma`,`Kişileştirme`,`Benzetme`],3,`Uçurtma, gökyüzünde süzülme yönünden bir kuşa benzetilmiştir.`,`Uçurtmanın gökyüzünde neyle aynı özelliğe sahip olduğuna bak.`),
+ad(`İnsan dışı bir varlığa konuşma olmadan insan özelliği verilmesine ne denir?`,[`Benzetme`,`Abartma`,`Kişileştirme`,`Örneklendirme`],2,`İnsan dışı varlıklara insan özelliği verme sanatına kişileştirme denir.`,`Varlık söz söylemez ama insan gibi davranır ya da hisseder.`),
+ad(`“Utangaç güneş, bulutların arkasına saklandı.” cümlesinde hangi sanat vardır?`,[`Konuşturma`,`Benzetme`,`Abartma`,`Kişileştirme`],3,`Utangaç olmak insana özgüdür; güneş söz söylemeden kişileştirilmiştir.`,`Güneşin bir söz söyleyip söylemediğine ve duygusuna bak.`),
+ad(`“Yorgun rüzgâr dinlendi tepenin ardında,\nÜzüldü sonbahar yaprağı sarardığında.” dizelerinde hangi sanat vardır?`,[`Benzetme`,`Kişileştirme`,`Konuşturma`,`Abartma`],1,`Rüzgâra yorgunluk, yaprağa üzülme özelliği verilerek kişileştirilmiştir.`,`Yorulma ve üzülme duygularının kime verildiğine dikkat et.`),
+ad(`“Baharın gelişiyle kuşlar neşeli şarkılar besteledi.” cümlesindeki sanat hangisidir?`,[`Kişileştirme`,`Benzetme`,`Abartma`,`Düz anlatım`],0,`Bestecilik insana özgüdür; kuşlara verilerek kişileştirme yapılmıştır.`,`Şarkı bestelemek gerçekte kimin yaptığı bir iştir?`),
+ad(`İnsan dışı bir varlığın tırnak içinde söz söylemesine ne ad verilir?`,[`Benzetme`,`Abartma`,`Konuşturma`,`Kişileştirme`],2,`İnsan dışı varlıkların konuşturulmasına konuşturma sanatı denir.`,`Varlık yalnızca hissetmez, doğrudan söz söyler.`),
+ad(`Şu cümlede hangi sanat vardır: Kitap, “Beni dikkatli oku!” diye seslendi.`,[`Benzetme`,`Konuşturma`,`Abartma`,`Düz anlatım`],1,`Kitap doğrudan söz söylediği için konuşturma sanatı kullanılmıştır.`,`Kitabın söylediklerinin bir söz olup olmadığına dikkat et.`),
+ad(`Karınca şöyle seslendi:\n“Kışın üşümek istemezsen çalış şimdi!” dizelerinde hangi sanat vardır?`,[`Benzetme`,`Abartma`,`Düz anlatım`,`Konuşturma`],3,`Karınca söz söylediği için bu dizelerde konuşturma sanatı vardır.`,`Tırnak içinde bir varlığın ağzından çıkan cümleyi fark et.`),
+q(4,`Hangi cümlede abartma sanatı vardır?`,[`Okul çantamı taşırken omzum çok yoruldu.`,`Şimdi bir lokma yemek için dünyaları verirdim.`,`Sabah erken uyanınca hemen kahvaltı ettim.`,`Defterimdeki yazılar özenle sıraya dizilmiş.`],1,`Bir lokma yemek için dünyaları vermek gerçekte olamayacak bir abartmadır.`,`Gerçek hayatta olamayacak kadar büyütülen ifadeyi ara.`),
+q(4,`“Çantam o kadar ağırdı ki yeri delip geçti.” cümlesiyle aynı sanatı taşıyan hangisidir?`,[`Yorgunluktan gözlerim kapanmaya başladı.`,`Sınıftaki saat her dakika tıkır tıkır işledi.`,`Bütün gece rüyamda mavi bir deniz gördüm.`,`Sıcaktan dışarıdaki taşlar bile eriyip gitti.`],3,`Örnekte yerin delinmesi, doğru şıkta taşların erimesi abartmadır.`,`Gerçekleşmesi imkânsız bir sonucu anlatan cümleyi bul.`),
+q(4,`Hangi cümlede bir şey olduğundan çok daha küçük gösterilerek abartılmıştır?`,[`Karınca küçüklüğüyle yaprakların arasında kayboldu.`,`Topum uzağa kaçınca bahçeden dışarı çıktı.`,`Kürdan kadar koluyla koskoca valizi kaldırdı.`,`Kardeşim defterine minik bir yıldız çizdi.`],2,`Kolun kürdan kadar gösterilmesi küçültme yoluyla yapılmış abartmadır.`,`İnsanın kolunun gerçekte olamayacak kadar ince sayıldığı cümleyi bul.`),
+q(4,`Hangi cümlede abartma sanatı YOKTUR?`,[`Sevinçten zıplayınca başım bulutlara değdi.`,`Sınavı bitirince dağlar kadar ödevim kalmıştı.`,`Hızlı koştuğu için rüzgârdan bile önde gitti.`,`Kütüphanede ses yapmamak için fısıldaştık.`],3,`Kütüphanede fısıldaşmak olağan bir durumdur; abartma içermez.`,`Günlük hayatta gerçekten olabilen olağan cümleyi seç.`),
+q(4,`“Açlıktan midem zil çalınca bütün mutfağı yuttum.” cümlesinde neden abartma vardır?`,[`Mutfağın tamamını yemek mümkün olmadığı için.`,`Yemek yemek insanlara özgü olmadığı için.`,`Mide bir başka varlığa benzetildiği için.`,`Mutfak tırnak içinde konuşturulduğu için.`],0,`Bir kişinin bütün mutfağı yutması gerçeği çok aşan bir abartmadır.`,`Cümledeki hangi olay gerçek hayatta asla gerçekleşemez?`),
+q(4,`Hangi seçenekte zamanla ilgili bir abartma yapılmıştır?`,[`Durakta otobüs beklerken beş dakika geçti.`,`Seni beklerken burada yüzyıllar geçti sandım.`,`Okul zili çalınca derse vaktinde girdik.`,`Akşam saat sekizde ailece yemek yedik.`],1,`Kısa bir bekleyişi yüzyıllara çıkarmak zaman yönünden abartmadır.`,`Kısa bir bekleme süresinin dev bir zamana çevrildiği cümleyi bul.`),
+q(5,`Hangi cümlede diğerlerinden FARKLI bir söz sanatı vardır?`,[`Yorgun ayaklarım artık yürümek istemiyordu.`,`Bulutlar, güneşin gitmesine çok üzüldü.`,`Kızgın dalgalar sahildeki kumları dağıttı.`,`Çantam dağlar kadar ağırlaşmıştı bugün.`],3,`Üç cümlede kişileştirme varken çantanın dağlar kadar ağır olması abartmadır.`,`Üç cümlede insan özelliği verilirken birinde durum aşırı büyütülüyor.`),
+q(5,`“Kış rüzgârı bir kurt gibi uluyarak evleri korkuttu.” cümlesinde hangi iki sanat vardır?`,[`Benzetme ve kişileştirme`,`Konuşturma ve abartma`,`Benzetme ve abartma`,`Kişileştirme ve konuşturma`],0,`Rüzgâr kurda benzetilmiş, evleri korkutmasıyla kişileştirilmiştir.`,`Rüzgârın neye benzetildiğine ve yaptığı insani etkiye dikkat et.`),
+q(5,`Hangi cümlede kişileştirme değil, KONUŞTURMA sanatı öne çıkar?`,[`Yaşlı masa, odanın köşesinde sessizce düşündü.`,`Çınar ağacı, rüzgârın esişine güldü.`,`Pencere, “Bugün hava çok soğuk!” diye uyardı.`,`Güneş, dağların arkasından merakla baktı.`],2,`Pencerenin tırnak içinde söz söylemesi konuşturma sanatıdır.`,`Varlığın sadece hissetmesi değil, söz söylemesi gerekir.`),
+q(5,`“Yaşlı rüzgâr, dağları yıkan dev bir nefes gibi esti.” cümlesinde hangi sanat YOKTUR?`,[`Konuşturma`,`Kişileştirme`,`Benzetme`,`Abartma`],0,`Kişileştirme, abartma ve benzetme vardır ama konuşturma yoktur.`,`Cümlede rüzgârın tırnak içinde söylediği bir söz var mı?`),
+q(5,`“Karşımızdaki dev kitap yığını gökyüzüne değecek gibiydi.” cümlesinde hangi sanat baskındır?`,[`Konuşturma`,`Kişileştirme`,`Abartma`,`Düz anlatım`],2,`Kitap yığınının gökyüzüne ulaşacak olması bir abartmadır.`,`Kitap yığınının gökyüzüne değmesi gerçekte mümkün mü?`),
+q(5,`Hangi cümlede hem benzetme hem de abartma sanatı birlikte kullanılmıştır?`,[`Kedi, minderin üzerinde sessizce uyukladı.`,`Dev gibi dalgalar gökyüzünü yutacak kadar büyüdü.`,`Rüzgâr, “Yaprakları toplamaya geldim.” dedi.`,`Yaşlı ağaç, bahar gelince sevinçle gülümsedi.`],1,`Dalgalar deve benzetilmiş; gökyüzünü yutmasıyla da abartılmıştır.`,`Hem benzerlik kuran hem de gerçeği aşan ifadeyi bul.`),
+q(5,`“Öfkeli bulut, dağları titreterek ‘Ben geldim!’ dedi.” cümlesinde hangi sanat YOKTUR?`,[`Benzetme`,`Kişileştirme`,`Abartma`,`Konuşturma`],0,`Kişileştirme, abartma ve konuşturma vardır; benzetme yoktur.`,`Bulutun başka bir varlığa benzetilip benzetilmediğine bak.`),
+q(5,`Hangi cümlede diğerlerinden FARKLI bir söz sanatı vardır?`,[`Sincap, “Palamutları sakladım.” diye fısıldadı.`,`Papatya, “Beni koparmayın lütfen.” dedi.`,`Top, “Kaleye doğru uçuyorum!” diye bağırdı.`,`Kuş, baharın gelişine çok sevinerek uçtu.`],3,`Üç cümlede tırnak içi konuşma varken kuşun sevinmesi sadece kişileştirmedir.`,`Üç seçenekte tırnak içinde söz varken birinde sadece duygu var.`),
+q(5,`“Ağladım, gözyaşlarımdan nehirler aktı;\nÜzgün rüzgâr da benimle sessizce baktı.” dizelerinde hangi iki sanat var?`,[`Benzetme ve konuşturma`,`Abartma ve kişileştirme`,`Konuşturma ve abartma`,`Benzetme ve kişileştirme`],1,`Gözyaşından nehir akması abartma, üzgün rüzgâr ise kişileştirmedir.`,`İlk dizedeki taşkına, ikinci dizedeki duyguya dikkat et.`),
+q(5,`Hangi cümlede hiçbir söz sanatı kullanılmamıştır?`,[`Defterimdeki sayfa rüzgârdan sinirle kıvrıldı.`,`Koşucunun adımları şimşek kadar hızlıydı.`,`Okul bahçesindeki ağaçtan üç yaprak düştü.`,`Çantamı taşırken kollarım kopacak gibi oldu.`],2,`Üç yaprağın düşmesi gerçek bir olaydır; söz sanatı yoktur.`,`Tamamen gerçekçi ve düz anlatımlı olan cümleyi bul.`),
+ad(`Bir durumun gerçekte olamayacak kadar büyütülmesi veya küçültülmesine ne denir?`,[`Kişileştirme`,`Benzetme`,`Abartma`,`Konuşturma`],2,`Bir durumu olduğundan çok büyük veya küçük göstermeye abartma denir.`,`Anlatımın etkiyi artırmak için gerçeği aştığı sanatı düşün.`),
+ad(`“Kardeşimin kahkahası bütün mahalleyi sarstı.” cümlesinde hangi sanat vardır?`,[`Benzetme`,`Konuşturma`,`Abartma`,`Kişileştirme`],2,`Kahkahanın mahalleyi sarsması gerçekte olamayacağı için abartmadır.`,`Bir kahkahanın gerçekten mahalleyi sarsıp sarsamayacağına bak.`),
+ad(`“Bir of çeksem karşıki tepeler sallanır,\nGözyaşımdan okulun bahçesi göle döner.” dizelerinde hangi sanat vardır?`,[`Abartma`,`Düz anlatım`,`Kişileştirme`,`Konuşturma`],0,`Olaylar gerçekte olamayacak kadar büyütüldüğü için abartma vardır.`,`Tepelerin sallanması ve bahçenin göle dönmesi mümkün mü?`)
 ];
 
-// Hazır soruların ses kayıtları: ../assets/ses/soru-01.mp3 ... (tek numaralar İnci, çiftler Kerem).
-// Kayıt metne bağlıdır; panelden metni değişen soruyu cihazın sesi okur.
-const imza=s=>JSON.stringify([s.story,s.question,s.options]);
-const KAYIT=new Map(VARSAYILAN.map((s,i)=>[imza(s),`../assets/ses/soru-${String(i+1).padStart(2,'0')}.mp3`]));
-// Bu cihazda önceden kaydedilmiş hazır sorularda kızın eski adı kalmışsa düzelt
-function adDuzelt(s){const y=JSON.parse(JSON.stringify(s).replaceAll('Defne','İnci'));return KAYIT.has(imza(y))?y:s}
 
 /* ---------- Yardımcılar ve kayıt ---------- */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const kopya=o=>JSON.parse(JSON.stringify(o));
 const oku=(k,v)=>{try{const d=JSON.parse(localStorage.getItem(k));return d??v}catch{return v}};
 const yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 function el(t,c,m){const e=document.createElement(t);if(c)e.className=c;if(m!=null)e.textContent=m;return e}
 let bildirimZ;
 function bildir(m){const b=$('#bildirim');b.textContent=m;b.hidden=false;clearTimeout(bildirimZ);bildirimZ=setTimeout(()=>b.hidden=true,3500)}
 
-function temizSoru(s){ // içe aktarılan veriyi doğrular; bozuksa null
-  if(!s||typeof s!=='object')return null;
-  const level=Number(s.level),ci=Number(s.correctIndex),m=x=>typeof x==='string'?x.trim():'';
-  if(!Number.isInteger(level)||level<1||level>5||s.correctIndex==null||!Number.isInteger(ci)||ci<0||ci>3)return null;
-  if(!m(s.question)||!Array.isArray(s.options)||s.options.length!==4||!s.options.every(m))return null;
-  return adDuzelt({level,avatar:m(s.avatar).slice(0,12)||'cin',story:m(s.story),question:m(s.question),hint:m(s.hint),options:s.options.map(m),correctIndex:ci,explanation:m(s.explanation)});
-}
-const temizListe=l=>Array.isArray(l)?l.map(temizSoru):[null];
-let sorular=(()=>{const l=temizListe(oku('ksi_sorular',null));return l.length&&!l.includes(null)?l:kopya(VARSAYILAN)})();
-let ayar=Object.assign({sure:15,giris:true,pin:'1234',sessiz:false},oku('ksi_ayar',{}));
-const kaydetSorular=()=>yaz('ksi_sorular',sorular)||bildir('Bu cihaz kaydetmeye izin vermiyor. Soruları JSON olarak dışa aktarın.');
+let ayar=Object.assign({sessiz:false},oku('ksi_ayar',{}));
 const kaydetAyar=()=>yaz('ksi_ayar',ayar);
 
 /* ---------- Ses ---------- */
@@ -414,9 +395,6 @@ function ton(f,t,s,tip='sine',g=.18,f2){
 const ses={
   tik:()=>ton(520,0,.07,'triangle',.1),
   sayac:()=>ton(820,0,.06,'square',.05),
-  son:()=>{ton(1100,0,.09,'square',.1);ton(1100,.33,.09,'square',.1);ton(1100,.66,.09,'square',.1)},
-  sonHizli:()=>[0,.17,.34,.5,.67,.84].forEach(t=>ton(1300,t,.08,'square',.11)),
-  kaldir:()=>{ton(440,0,.5,'sawtooth',.13);ton(660,0,.5,'sawtooth',.13);ton(880,.12,.6,'sawtooth',.1)},
   dogru:()=>[523,659,784,1047].forEach((f,i)=>ton(f,i*.1,.35,'triangle',.2)),
   yanlis:()=>{ton(220,0,.35,'sawtooth',.14,120);ton(160,.2,.5,'sawtooth',.14,70)},
   bolum:()=>[392,523,659,784,1047,1319].forEach((f,i)=>ton(f,i*.12,.5,'triangle',.17))
@@ -431,7 +409,7 @@ if(tts)try{tts.getVoices()}catch{}
 function soruyuOku(){
   if(ayar.sessiz)return bildir('Ses kapalı. Önce sesi açın.');
   if(!kayit.paused||(tts&&tts.speaking))return sus();
-  const s=o.sira[o.i],yol=KAYIT.get(imza(s));
+  const s=o.sira[o.i],yol=s.ses;
   if(!yol)return cihazOku(s);
   kayit.src=yol;
   kayit.play().catch(e=>{if(e.name==='AbortError')return;kayit.pause();if(ekran==='oyun'&&o.sira[o.i]===s)cihazOku(s)}); // kayıt açılamazsa cihazın sesi
@@ -505,38 +483,59 @@ function kivilcim(k){
     p.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*u*1.5}px,${Math.sin(a)*u-60}px) rotate(${Math.random()*360}deg) scale(${.7+Math.random()})`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*u*1.7}px,${Math.sin(a)*u+30}px) scale(0)`,opacity:0}],{duration:700+Math.random()*500,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>p.remove()}
 }
 
-/* ---------- Video ---------- */
-const VIDEO={giris:'Tanıtım videosu',kaybettin:'Kaybetme videosu',kazandin:'Kazanma videosu'}, gecici={};
-let videoBitir=null;
-function videoOynat(ad,sonra){
-  sayacDur();sus();
-  const k=$('#sinema'),v=k.querySelector('video');let bitti=false,z;
-  const bitir=()=>{if(bitti)return;bitti=true;clearTimeout(z);videoBitir=null;v.onended=v.onerror=v.onloadeddata=v.onprogress=null;v.pause();v.removeAttribute('src');v.load();k.hidden=true;sonra()};
-  videoBitir=bitir;v.onended=bitir;v.onerror=bitir;v.onloadeddata=()=>{v.onprogress=null;clearTimeout(z)};
-  (v.onprogress=()=>{clearTimeout(z);z=setTimeout(bitir,8000)})(); // veri gelmiyorsa takılı kalma
-  k.hidden=false;v.muted=ayar.sessiz;v.src=gecici[ad]||`../assets/${ad}.mp4`;
-  const p=v.play();if(p)p.catch(()=>{}); // otomatik oynatma engellenirse denetimler ekranda
+/* ---------- Puan ---------- */
+// Doğru: 100, ikinci denemede 50. İlk denemede hız bonusu (en çok 50) ve seri bonusu (en çok 50). Bitirince kalan can başına 200.
+const SURE=45;
+const sayi=n=>n.toLocaleString('tr-TR');
+let skorlar=(l=>Array.isArray(l)?l.filter(x=>x&&Number.isFinite(x.p)):[])(oku('ksi_skorlar',[]));
+function puanCiz(artti){
+  const k=$('#puan');k.lastElementChild.textContent=sayi(o.puan);k.classList.remove('artti');
+  if(artti){void k.offsetWidth;k.classList.add('artti')}
 }
-$('#atla').onclick=()=>videoBitir&&videoBitir();
+function puanVer(){ // doğru cevabın puanı ve açıklaması
+  if(!o.ilk){o.seri=0;o.puan+=50;puanCiz(true);return '+50 puan'}
+  const hiz=Math.ceil(50*sy.kalan/SURE),seri=Math.min(50,10*o.seri++),t=100+hiz+seri;
+  o.puan+=t;puanCiz(true);return `+${t} puan`+(seri?` (${o.seri} doğru üst üste!)`:'');
+}
+function skorBitir(yer){ // sonucu yazar, cihazdaki ilk beşi saklar; aynı oyunun önceki turdaki kaydının yerine geçer
+  skorlar=skorlar.filter(x=>x.t!==o.t);
+  const eski=skorlar.length?skorlar[0].p:0;
+  if(o.puan>0){skorlar=[...skorlar,{p:o.puan,t:o.t}].sort((a,b)=>b.p-a.p||a.t-b.t).slice(0,5);yaz('ksi_skorlar',skorlar)}
+  $(yer+' .skorBuyuk').textContent=sayi(o.puan)+' puan';
+  $(yer+' .rekor').textContent=o.puan>eski?(eski?`Yeni rekor! Önceki en iyi skorun: ${sayi(eski)}`:'İlk skorun kaydedildi!'):`En iyi skorun: ${sayi(eski)}`;
+  skorCiz();
+}
+function skorCiz(){
+  $('#skorlar ol').replaceChildren(...skorlar.map((x,i)=>{const l=el('li');l.append(el('span','',`${i+1}.`),el('span','',sayi(x.p)),el('span','',new Date(x.t).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})));return l}));
+  $('#skorlar p').textContent=skorlar.length?'':'Henüz skor yok. İlk rekoru sen kır! Hızlı ve hatasız cevap daha çok puan getirir.';
+}
 
 /* ---------- Oyun ---------- */
-let o={sira:[],i:0,can:3,bitti:false,cozuldu:false};
+let o={sira:[],i:0,can:3,bitti:false,cozuldu:false,puan:0,seri:0,ilk:true};
 let kilit; // ekranın kararmasını önler
 async function uyanik(){try{kilit=await navigator.wakeLock.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ekran==='oyun')uyanik()});
 
-let girisIzlendi=false; // ana ekranda izlendiyse başlarken tekrarlama
-function yeniOyun(video){
-  const sira=[1,2,3,4,5].flatMap(b=>sorular.filter(s=>s.level===b));
-  if(!sira.length)return bildir('Hiç soru yok. Öğretmen Panelinden soru ekleyin.');
-  const ac=()=>{o={sira,i:0,can:3,bitti:false,cozuldu:false};uyanik();bolumAc()};
-  const oynat=video&&ayar.giris&&!girisIzlendi;girisIzlendi=false;
-  oynat?videoOynat('giris',ac):ac();
+const karistir=l=>{for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
+// Son oyunlarda sorulanlar sona kalır: havuz bitmeden aynı soru yeniden gelmez.
+let gorulen=(l=>Array.isArray(l)?l:[])(oku('ksi_gorulen',[]));
+function soruSec(level){
+  const son=s=>gorulen.indexOf(s.question+s.options);let adSay=0;
+  const h=karistir(HAVUZ.filter(s=>s.level===level)).sort((a,b)=>son(a)-son(b)).filter(s=>!s.ad||++adSay<=2);
+  return karistir(h.slice(0,HIKAYE[level].length)).map((s,i)=>{
+    const sik=karistir([0,1,2,3]),[avatar,story]=HIKAYE[level][i];
+    return {...s,avatar,story,options:sik.map(k=>s.options[k]),correctIndex:sik.indexOf(s.correctIndex),no:s.question+s.options};
+  });
+}
+function gorulduYaz(s){gorulen=[...gorulen.filter(x=>x!==s.no),s.no];yaz('ksi_gorulen',gorulen)}
+function yeniOyun(){
+  const sira=[1,2,3,4,5].flatMap(soruSec);
+  o={sira,i:0,can:3,bitti:false,cozuldu:false,puan:0,seri:0,ilk:true,tur:1,t:Date.now()};uyanik();bolumAc();
 }
 function bolumAc(){
   const n=o.sira[o.i].level,b=BOLUMLER[n-1];
   $('#gecisArka').innerHTML=manzara(n);portre($('#gecisPortre'),b.yuz);
-  $('#gecisNo').textContent=`${n}. Bölüm`;$('#gecisAd').textContent=b.ad;$('#gecisMetin').textContent=b.metin;
+  $('#gecisNo').textContent=`${o.tur}. Tur, ${n}. Bölüm`;$('#gecisAd').textContent=b.ad;$('#gecisMetin').textContent=b.metin;
   goster('gecis');ses.bolum();$('#gecisDevam').focus({preventScroll:true});
 }
 function canCiz(kir){
@@ -546,7 +545,7 @@ function canCiz(kir){
 }
 function soruAc(){
   const s=o.sira[o.i],n=s.level,ayni=o.sira.filter(x=>x.level===n),no=ayni.indexOf(s)+1;
-  o.cozuldu=false;sus();
+  gorulduYaz(s);o.cozuldu=false;o.ilk=true;sus();puanCiz();
   $('#sahne').innerHTML=manzara(n);
   const h=$('#harita');h.replaceChildren();
   BOLUMLER.forEach((b,i)=>{const l=el('li',i+1<n?'bitti':i+1===n?'simdi':'');const m=el('span','no');m.innerHTML=`<svg viewBox="0 0 24 24" fill-rule="evenodd"><path d="${i+1<n?'M9.5 19.5L3 13l2.5-2.5 4 4L18.5 5 21 7.5z':SIMGE[i]}"/></svg>`;l.append(m,el('span','',b.ad));if(i+1===n)l.setAttribute('aria-current','step');h.append(l)});
@@ -557,7 +556,7 @@ function soruAc(){
   $('#bilgi').hidden=true;$('#ileri').hidden=true;$('#sayac').hidden=false;$('#oku').hidden=false;
   const k=$('#kartlar');k.replaceChildren();
   s.options.forEach((t,i)=>{const b=el('button','kart gir');b.style.animationDelay=i*60+'ms';b.onanimationend=()=>b.classList.remove('gir');b.append(el('b','',HARF[i]),el('span','',t));b.setAttribute('aria-label',`${RENK[i]} kart: ${t}`);b.onclick=()=>cevap(i);k.append(b)});
-  $('#metin').scrollTop=0;sayacKur();goster('oyun');sigdir();
+  $('#metin').scrollTop=0;goster('oyun');sigdir();sayacBas();
 }
 // Metin parşömene (ve şık karta) sığana kadar yazıyı küçült
 function sigdir(){
@@ -571,61 +570,58 @@ function bilgi(tur,m){const b=$('#bilgi');b.className=tur;b.textContent=m;b.hidd
 function cevap(i){
   const kart=$('#kartlar').children[i];
   if(ekran!=='oyun'||o.cozuldu||o.bitti||!kart||kart.disabled)return;
-  const s=o.sira[o.i];sayacDur();sus();$('#bant').hidden=true;
+  const s=o.sira[o.i];sayacDur();sus();
   if(i===s.correctIndex){
     o.cozuldu=true;ses.dogru();
     [...$('#kartlar').children].forEach(k=>k.disabled=true);kart.classList.remove('gir');kart.classList.add('dogruKart');kivilcim(kart);
     $('#hikaye').hidden=true;
-    bilgi('dogru',`Doğru: ${RENK[i]} (${HARF[i]}). ${s.explanation}`);
-    if(o.i===o.sira.length-1){o.bitti=true;const bu=o;setTimeout(()=>{if(o===bu&&ekran==='oyun')videoOynat('kazandin',kazan)},2500);return}
+    bilgi('dogru',`Doğru! ${puanVer()}. ${s.explanation}`);
+    if(o.i===o.sira.length-1){o.bitti=true;const bu=o;setTimeout(()=>{if(o===bu&&ekran==='oyun')kazan()},2500);return}
     $('#sayac').hidden=true;$('#oku').hidden=true;$('#ileri').hidden=false;$('#ileri').focus({preventScroll:true});
   }else{
-    o.can--;canCiz(true);ses.yanlis();kart.disabled=true;kart.classList.remove('gir');kart.classList.add('salla');
+    o.can--;o.ilk=false;o.seri=0;canCiz(true);ses.yanlis();kart.disabled=true;kart.classList.remove('gir');kart.classList.add('salla');
     const oy=$('#oyun');oy.classList.remove('sarsil');void oy.offsetWidth;oy.classList.add('sarsil');setTimeout(()=>oy.classList.remove('sarsil'),850);
     if(o.can<=0){
       o.bitti=true;[...$('#kartlar').children].forEach(k=>k.disabled=true);
       bilgi('yanlis','Yanlış cevap. Üç can da bitti!');const bu=o;
-      setTimeout(()=>{if(o===bu&&ekran==='oyun')videoOynat('kaybettin',()=>goster('kaybetti'))},1200);return;
+      setTimeout(()=>{if(o===bu&&ekran==='oyun'){skorBitir('#kaybetti');goster('kaybetti')}},1200);return;
     }
     $('#hikaye').hidden=true;
     bilgi('yanlis',`Yanlış! ${o.can} can kaldı. `+(s.hint?`İpucu: ${s.hint}`:'Tekrar düşünün.'));
-    sayacKur();
+    sy.kalan=0;sayacCiz();
   }
 }
 function ileri(){
   if(!o.cozuldu||o.bitti||ekran!=='oyun')return;ses.tik();
   const eski=o.sira[o.i].level;o.i++;o.sira[o.i].level!==eski?bolumAc():soruAc();
 }
+function turDevam(){ses.tik();o.tur++;o.i=0;o.bitti=o.cozuldu=false;o.sira=[1,2,3,4,5].flatMap(soruSec);bolumAc()}
 function kazan(){
-  $('#kalan').textContent=o.can===3?'Üç canın üçünü de koruyarak, hiç hata yapmadan!':`${o.can} can kala Final Kalesi'ni geçtiniz.`;
+  const b=o.can*200,odul=o.can<3;o.puan+=b;if(odul)o.can++;skorBitir('#kazandi');
+  $('#turYazi').textContent=`${o.tur}. tur bitti!`;
+  $('#kalan').textContent=(odul?`Canların ${b} puan kazandırdı, 1 can da geri geldi.`:`Üç canınla ${b} puan daha kazandın!`)+' Devam edince sıra yeni sorularda.';
   goster('kazandi');ses.bolum();konfeti();
 }
 
-/* Sayaç */
+/* Hız bonusu sayacı: süre bitince soru sürer, yalnızca bonus biter. */
 const sy={kalan:0,son:0,z:null,bitis:0};
-function sayacKur(){sayacDur();sy.kalan=ayar.sure;sayacCiz()}
-function sayacDur(){clearInterval(sy.z);if(sy.z)sy.kalan=Math.max(0,(sy.bitis-performance.now())/1000);sy.z=null;$('#sayac').classList.remove('son');$('#oyun').classList.remove('acele');if($('#snYazi').textContent==='Durdur')$('#snYazi').textContent='Devam et'}
+function sayacDur(){clearInterval(sy.z);if(sy.z)sy.kalan=Math.max(0,(sy.bitis-performance.now())/1000);sy.z=null;$('#sayac').classList.remove('son')}
 function sayacCiz(){
-  $('#sn').textContent=Math.ceil(sy.kalan);$('#sayac .dolu').style.strokeDashoffset=100*(1-sy.kalan/ayar.sure);
+  $('#sn').textContent=Math.ceil(sy.kalan);$('#sayac .dolu').style.strokeDashoffset=100*(1-sy.kalan/SURE);
   $('#sayac .dolu').style.opacity=sy.kalan>0?1:0;
-  const ac3=!!sy.z&&sy.kalan<=3;$('#sayac').classList.toggle('son',ac3);$('#oyun').classList.toggle('acele',ac3);
-  $('#snYazi').textContent=sy.z?'Durdur':sy.kalan<=0?'Yeniden':sy.kalan<ayar.sure?'Devam et':'Başlat';
+  $('#sayac').classList.toggle('son',!!sy.z&&sy.kalan<=5);
+  $('#snYazi').textContent=sy.kalan>0?'Bonus':'Bitti';
 }
 function sayacBas(){
-  if(ekran!=='oyun'||o.cozuldu||o.bitti)return;
-  if(sy.z){sayacDur();sayacCiz();return}
-  if(sy.kalan<=0)sy.kalan=ayar.sure;
-  $('#bant').hidden=true;sy.bitis=performance.now()+sy.kalan*1000;sy.son=Math.ceil(sy.kalan);ses.tik();
+  sayacDur();sy.kalan=SURE;sy.bitis=performance.now()+SURE*1000;sy.son=SURE;
   sy.z=setInterval(()=>{
     sy.kalan=Math.max(0,(sy.bitis-performance.now())/1000);const t=Math.ceil(sy.kalan);
-    if(t!==sy.son){sy.son=t;if(t===3||t===2)ses.son();else if(t===1)ses.sonHizli();else if(t>3)ses.sayac()}
-    if(sy.kalan<=0){clearInterval(sy.z);sy.z=null;ses.kaldir();bantGoster()}
+    if(t!==sy.son){sy.son=t;if(t>0&&t<=5&&kayit.paused)ses.sayac()}
+    if(sy.kalan<=0){clearInterval(sy.z);sy.z=null}
     sayacCiz();
   },100);
   sayacCiz();
 }
-let bantZ;
-function bantGoster(){const b=$('#bant');b.replaceChildren(el('small','','3 - 2 - 1 …'),'KARTLARI KALDIR!');b.hidden=false;clearTimeout(bantZ);bantZ=setTimeout(()=>b.hidden=true,3000)}
 
 /* Konfeti */
 let kf;
@@ -641,98 +637,25 @@ function konfeti(){
 }
 
 /* ---------- Düğmeler ve klavye ---------- */
-function menu(){sayacDur();sus();$('#bant').hidden=true;o={sira:[],i:0,can:3,bitti:true};goster('acilis')}
-$('#basla').onclick=()=>{ses.tik();yeniOyun(true)};
-$('#girisVideo').onclick=()=>{let hata=false;const v=$('#sinema video');v.addEventListener('error',()=>hata=true,{once:true});videoOynat('giris',()=>{if(hata)bildir('Tanıtım videosu açılamadı.');else girisIzlendi=true})};
+function menu(){sayacDur();sus();o={sira:[],i:0,can:3,bitti:true,puan:0,seri:0,ilk:true};goster('acilis')}
+$('#basla').onclick=()=>{ses.tik();yeniOyun()};
 $('#gecisDevam').onclick=()=>{ses.tik();soruAc()};
-$('#ileri').onclick=ileri;$('#oku').onclick=soruyuOku;$('#sayac').onclick=sayacBas;
+$('#turDevam').onclick=turDevam;$('#ileri').onclick=ileri;$('#oku').onclick=soruyuOku;
 $('#sesDugme').onclick=()=>{ayar.sessiz=!ayar.sessiz;kaydetAyar();sus();sesCiz();ses.tik()};
-$('#cik').onclick=()=>{if(confirm('Oyun bitirilip ana menüye dönülsün mü?'))menu()};
-$$('.yeniden').forEach(b=>b.onclick=()=>yeniOyun(false));$$('.menu').forEach(b=>b.onclick=menu);
+$('#cik').onclick=()=>{if(confirm('Oyun bitsin mi? Puanın kaydedilir.')){skorBitir('#kaybetti');menu()}};
+$$('.yeniden').forEach(b=>b.onclick=()=>yeniOyun());$$('.menu').forEach(b=>b.onclick=menu);
 $$('.tamEkran').forEach(b=>b.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();try{await screen.orientation.lock('landscape')}catch{}}}catch{bildir('Tam ekran için F11 tuşunu kullanın.')}});
 addEventListener('keydown',e=>{
-  if(!$('#sinema').hidden){if(e.key==='Escape')videoBitir&&videoBitir();return}
-  if(!$('#panel').hidden||!$('#pinKutu').hidden){if(e.key==='Escape')$('#pinKutu').hidden=true;return}
   if(ekran!=='oyun'||e.ctrlKey||e.altKey||e.metaKey)return;
-  if(e.code==='Space'){e.preventDefault();if(e.repeat)return;o.cozuldu?ileri():sayacBas()}
+  if(e.code==='Space'){e.preventDefault();if(e.repeat)return;if(o.cozuldu)ileri()}
   else if(/^[1-4]$/.test(e.key)&&!e.repeat)cevap(e.key-1);
 });
-addEventListener('keyup',e=>{if(e.code==='Space'&&ekran==='oyun'&&$('#panel').hidden)e.preventDefault()}); // odaklı düğmeyi ikinci kez tetikleme
+addEventListener('keyup',e=>{if(e.code==='Space'&&ekran==='oyun')e.preventDefault()}); // odaklı düğmeyi ikinci kez tetikleme
 
-/* ---------- Öğretmen Paneli ---------- */
-$('#pinIptal').onclick=()=>$('#pinKutu').hidden=true;
-$('#pinKutu form').onsubmit=e=>{e.preventDefault();if($('#pin').value===ayar.pin){$('#pinKutu').hidden=true;$('#panel').hidden=false;sekme('sorular')}else{$('#pinHata').textContent='PIN yanlış, tekrar deneyin.';$('#pin').select()}};
-$('#panelKapat').onclick=()=>$('#panel').hidden=true;
-function sekme(a){
-  $$('.sekmeler button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===a));
-  for(const x of ['sorular','duzenle','ayarlar'])$('#s-'+x).hidden=x!==a;
-  if(a==='sorular')listeCiz();
-  if(a==='ayarlar'){$('#ayarSure').value=ayar.sure;$('#ayarGiris').checked=ayar.giris;$('#ayarPin').value=ayar.pin;videoTestCiz()}
-}
-$$('.sekmeler button').forEach(b=>b.onclick=()=>{if(b.dataset.s==='duzenle')formDoldur(null);sekme(b.dataset.s)});
-$('#suz').append(new Option('Tüm bölümler','0'),...BOLUMLER.map((b,i)=>new Option(`${i+1}. ${b.ad}`,i+1)));
-const F=$('#s-duzenle');F.level.append(...BOLUMLER.map((b,i)=>new Option(`${i+1}. ${b.ad}`,i+1)));
-$('#suz').onchange=listeCiz;
-function listeCiz(){
-  const f=Number($('#suz').value),l=$('#liste');l.replaceChildren();
-  const g=sorular.map((s,i)=>[s,i]).filter(([s])=>!f||s.level===f).sort((a,b)=>a[0].level-b[0].level);
-  l.append(el('p','not',`${g.length} soru gösteriliyor, toplam ${sorular.length}.`));l.firstChild.style.margin='1rem 0 .3rem';
-  for(const [s,i] of g){
-    const d=el('div','satir'),m=el('div'),k=el('div','sira');
-    m.append(el('small','',BOLUMLER[s.level-1].ad),el('div','',s.question));
-    const c=el('small');const r=el('i','renk');r.style.background=`var(--${'kmys'[s.correctIndex]})`;c.append(r,`${RENK[s.correctIndex]} (${HARF[s.correctIndex]}): ${s.options[s.correctIndex]}`);m.append(c);
-    const du=el('button','dugme kucuk','Düzenle'),si=el('button','dugme kucuk tehlike','Sil');
-    du.onclick=()=>{formDoldur(i);sekme('duzenle')};
-    si.onclick=()=>{if(confirm('Bu soru silinsin mi?\n\n'+s.question)){sorular.splice(i,1);kaydetSorular();listeCiz()}};
-    k.append(du,si);d.append(m,k);l.append(d);
-  }
-}
-let duzenlenen=null;
-function formDoldur(i){
-  duzenlenen=i;F.reset();$('#formBaslik').textContent=i==null?'Yeni soru ekliyorsunuz.':'Var olan soruyu düzenliyorsunuz.';
-  F.querySelectorAll('option.ek').forEach(x=>x.remove());
-  if(i==null)return;const s=sorular[i];
-  if(!['cin','defne','kerem'].includes(s.avatar)){const x=new Option(s.avatar,s.avatar);x.className='ek';F.avatar.append(x)}
-  for(const a of ['level','avatar','story','question','hint','explanation','correctIndex'])F[a].value=s[a];
-  s.options.forEach((t,j)=>F['o'+j].value=t);
-}
-$('#formYeni').onclick=()=>formDoldur(null);
-F.onsubmit=e=>{e.preventDefault();
-  const s=temizSoru({level:F.level.value,avatar:F.avatar.value,story:F.story.value,question:F.question.value,hint:F.hint.value,explanation:F.explanation.value,correctIndex:F.correctIndex.value,options:[0,1,2,3].map(j=>F['o'+j].value)});
-  if(!s)return bildir('Soru metni ve dört şık boş bırakılamaz.');
-  duzenlenen==null?sorular.push(s):sorular[duzenlenen]=s;const k=kaydetSorular();if(k===true)bildir('Soru kaydedildi.');formDoldur(null);sekme('sorular')};
-$('#disa').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(sorular,null,1)],{type:'application/json'}));a.download='kayip_siir_sorular.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('#ice').onclick=()=>$('#iceDosya').click();
-$('#iceDosya').onchange=async e=>{const d=e.target.files[0];e.target.value='';if(!d)return;
-  try{const l=temizListe(JSON.parse(await d.text()));const h=l.indexOf(null);
-    if(!l.length)return bildir('Dosyada soru yok.');
-    if(h>=0)return bildir(`Dosya alınmadı: ${h+1}. soruda eksik veya hatalı alan var.`);
-    if(!confirm(`${l.length} soru yüklenecek ve şimdiki soruların yerini alacak. Devam edilsin mi?`))return;
-    sorular=l;if(kaydetSorular()===true)bildir(`${l.length} soru yüklendi.`);listeCiz()}
-  catch{bildir('Dosya okunamadı. Geçerli bir JSON dosyası seçin.')}};
-$('#varsayilan').onclick=()=>{if(confirm('Tüm değişiklikler silinip 17 varsayılan soruya dönülsün mü?')){sorular=kopya(VARSAYILAN);kaydetSorular();listeCiz()}};
-$('#ayarKaydet').onclick=()=>{
-  const s=Number($('#ayarSure').value),p=$('#ayarPin').value.trim();
-  if(!Number.isInteger(s)||s<5||s>60)return bildir('Sayaç süresi 5 ile 60 saniye arasında olmalı.');
-  if(!/^\d{4,8}$/.test(p))return bildir('PIN 4 ile 8 rakam arasında olmalı.');
-  Object.assign(ayar,{sure:s,pin:p,giris:$('#ayarGiris').checked});bildir(kaydetAyar()?'Ayarlar kaydedildi.':'Bu cihaz kaydetmeye izin vermiyor.');
-};
-function videoTestCiz(){
-  const k=$('#videoTest');k.replaceChildren();
-  for(const a in VIDEO){
-    const d=el('div','satir'),m=el('div'),b=el('div','sira'),f=el('input');f.type='file';f.accept='video/mp4,video/*';f.hidden=true;
-    m.append(el('div','',VIDEO[a]),el('small','',gecici[a]?'Geçici dosya kullanılıyor':`../assets/${a}.mp4`));
-    const y=el('button','dugme kucuk','MP4 Seç'),i=el('button','dugme kucuk','İzle');
-    y.onclick=()=>f.click();f.onchange=()=>{if(!f.files[0])return;if(gecici[a])URL.revokeObjectURL(gecici[a]);gecici[a]=URL.createObjectURL(f.files[0]);videoTestCiz()};
-    i.onclick=()=>{let h=false;$('#sinema video').addEventListener('error',()=>h=true,{once:true});videoOynat(a,()=>{if(h)bildir('Video bulunamadı veya açılamadı.')})};
-    b.append(y,i,f);d.append(m,b);k.append(d);
-  }
-}
-
-sesCiz();
+sesCiz();skorCiz();
 if(location.protocol.startsWith('http')){ // dosyadan açılınca gerekmez
   const l=el('link');l.rel='manifest';l.href='../manifest.json';document.head.append(l);
-
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 }
 </script>
 </body>
