@@ -1,5 +1,5 @@
 // Çevrimdışı önbellek. Dosyaları değiştirince sürüm numarasını artırın.
-const SURUM = 'kayip-siir-web-v3';
+const SURUM = 'kayip-siir-web-v4';
 const TEMEL = ['./', './index.html', './hikaye/', './sonsuz/', './assets/mod-hikaye.jpg', './assets/mod-sonsuz.jpg', './assets/giris-kapak.jpg', './manifest.json', './assets/hero_2d.jpg', './assets/umit_ogretmen.jpg',
   './assets/defne.webp', './assets/kerem.webp', './assets/cin-sevimli.webp', './assets/parsomen.webp',
   ...['grenze', 'alegreya', 'alegreya-i', 'asans'].flatMap(f => [`./assets/yazi/${f}-latin.woff2`, `./assets/yazi/${f}-latin-ext.woff2`]),
@@ -9,7 +9,8 @@ const TEMEL = ['./', './index.html', './hikaye/', './sonsuz/', './assets/mod-hik
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(SURUM);
-    await c.addAll(TEMEL);
+    // 'reload': tarayıcının geçici belleğindeki eski kopyalar yeni önbelleğe girmesin
+    await c.addAll(TEMEL.map(u => new Request(u, { cache: 'reload' })));
   })());
 });
 
@@ -48,7 +49,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   e.respondWith((async () => {
     if (r.mode === 'navigate') { // sayfalar önce ağdan gelsin ki güncellemeler hemen görünsün; ağ yoksa ya da 4 sn'de gelmezse önbellekten
-      const y = await Promise.race([fetch(r).catch(() => null), new Promise(b => setTimeout(b, 4000, null))]);
+      const y = await Promise.race([fetch(r, { cache: 'no-cache' }).catch(() => null), new Promise(b => setTimeout(b, 4000, null))]);
       if (y && y.ok) return y;
     }
     const kayit = await caches.match(r.url, { ignoreSearch: true });
